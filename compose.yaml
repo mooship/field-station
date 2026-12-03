@@ -1,0 +1,15 @@
+# Gatus, pinned by version and digest. To upgrade, use the upgrade-gatus skill.
+services:
+  gatus:
+    image: ghcr.io/twin/gatus:v5.38.0@sha256:085ed63da963728965d00a3c78aa6167e3bf135218485b893201758e079e8415
+    container_name: gatus
+    restart: always
+    environment:
+      # A folder: every *.yaml inside is merged (endpoints.yaml by hand, ui.yaml generated).
+      GATUS_CONFIG_PATH: /config
+    # Loopback only: reach it through `tailscale serve` (see README), never the LAN.
+    ports:
+      - "127.0.0.1:3001:8080"
+    volumes:
+      - ./config:/config:ro
+      - ./data:/data

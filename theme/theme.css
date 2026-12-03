@@ -1,0 +1,108 @@
+/* Field Station theme for Gatus. Edit this file, then run `node scripts/build-theme.mjs`.
+   Gatus exposes shadcn-style HSL variables, so colour changes go through them.
+   `{{icon:NAME}}` becomes a data URI of theme/icons/NAME.(svg|png). Never use a dollar sign here:
+   Gatus substitutes environment variables in its config. */
+
+:root:root {
+  --background: 41 38% 93%;            /* paper */
+  --foreground: 52 14% 15%;            /* bark */
+  --card: 43 48% 97%;
+  --card-foreground: 52 14% 15%;
+  --popover: 43 48% 97%;
+  --popover-foreground: 52 14% 15%;
+  --primary: 97 30% 31%;               /* moss */
+  --primary-foreground: 43 48% 97%;
+  --secondary: 40 26% 88%;
+  --secondary-foreground: 52 14% 15%;
+  --muted: 40 26% 88%;
+  --muted-foreground: 42 12% 34%;
+  --accent: 40 26% 88%;
+  --accent-foreground: 52 14% 15%;
+  --destructive: 13 62% 42%;           /* terracotta */
+  --destructive-foreground: 43 48% 97%;
+  --border: 38 22% 78%;
+  --input: 38 22% 78%;
+  --ring: 97 30% 31%;
+  --radius: 0.75rem;
+  --ok: 97 32% 36%;                    /* moss */
+  --ok-soft: 97 28% 52%;
+  --down: 13 62% 46%;                  /* terracotta */
+  --warn: 37 80% 44%;                  /* ochre */
+  --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+:root:root.dark {
+  --background: 60 7% 10%;
+  --foreground: 42 28% 90%;
+  --card: 60 7% 13%;
+  --card-foreground: 42 28% 90%;
+  --popover: 60 7% 13%;
+  --popover-foreground: 42 28% 90%;
+  --primary: 97 28% 62%;
+  --primary-foreground: 60 7% 10%;
+  --secondary: 58 6% 19%;
+  --secondary-foreground: 42 28% 90%;
+  --muted: 58 6% 19%;
+  --muted-foreground: 42 14% 66%;
+  --accent: 58 6% 19%;
+  --accent-foreground: 42 28% 90%;
+  --destructive: 13 58% 56%;
+  --destructive-foreground: 60 7% 10%;
+  --border: 55 6% 25%;
+  --input: 55 6% 25%;
+  --ring: 97 28% 62%;
+  --ok: 97 30% 50%;
+  --ok-soft: 97 28% 64%;
+  --down: 13 58% 58%;
+  --warn: 38 74% 56%;
+}
+
+body { font-feature-settings: "tnum"; }
+
+/* Headings take the serif for a field-guide feel. */
+h1, h2, header span, .endpoint h3 {
+  font-family: var(--serif);
+  letter-spacing: -0.01em;
+}
+h1 { font-weight: 600; }
+
+header { background: hsl(var(--card) / 0.6); }
+:root:root header img { height: 2.75rem; width: auto; }
+:root:root footer a { color: hsl(var(--primary)); }
+
+/* Cards: softer edges, a quiet lift on hover. */
+.endpoint {
+  border-radius: calc(var(--radius) + 2px);
+  box-shadow: 0 1px 0 hsl(var(--border) / 0.6);
+}
+.endpoint:hover { transform: none; box-shadow: 0 6px 18px -10px hsl(52 14% 15% / 0.35); }
+
+/* :root:root outranks Gatus's own stylesheet, which loads after this one.
+   Status colours: moss, terracotta and ochre in place of traffic-light primaries. */
+:root:root .bg-green-500 { background-color: hsl(var(--ok)); }
+:root:root .bg-green-400 { background-color: hsl(var(--ok-soft)); }
+:root:root .bg-red-500, :root:root .bg-red-400 { background-color: hsl(var(--down)); }
+:root:root .bg-yellow-500, :root:root .bg-yellow-400, :root:root .bg-amber-500, :root:root .bg-orange-500 { background-color: hsl(var(--warn)); }
+:root:root .text-green-500, :root:root .text-green-600 { color: hsl(var(--ok)); }
+:root:root .text-red-500, :root:root .text-red-600 { color: hsl(var(--down)); }
+:root:root .bg-gray-200, :root:root .bg-gray-300 { background-color: hsl(var(--muted)); }
+
+/* Each card wears its site's own favicon. Matched by the title Gatus puts on the name. */
+.endpoint h3 > span::before {
+  content: "";
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: 0.55em;
+  border-radius: 0.28em;
+  vertical-align: -0.2em;
+  background: var(--fav, none) center / contain no-repeat;
+}
+.endpoint:has(h3 span[title="timothybrits.co.za"]) { --fav: url("{{icon:fieldnotes}}"); }
+.endpoint:has(h3 span[title="Lights On, Garsfontein"]) { --fav: url("{{icon:lights}}"); }
+.endpoint:has(h3 span[title="MapCairn"]) { --fav: url("{{icon:mapcairn}}"); }
+.endpoint:has(h3 span[title="MapCairn docs"]) { --fav: url("{{icon:mapcairn-docs}}"); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

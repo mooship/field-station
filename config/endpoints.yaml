@@ -1,0 +1,34 @@
+# What is monitored. Hand-edited; the look lives in theme/ and is generated into ui.yaml.
+# Reference: https://github.com/TwiN/gatus#configuration
+storage:
+  type: sqlite
+  path: /data/data.db
+
+# Defaults merged into every endpoint below.
+x-endpoint-defaults: &defaults
+  interval: 1m
+  conditions:
+    - "[STATUS] == 200"
+    - "[BODY].status == ok"
+    - "[RESPONSE_TIME] < 2000"
+
+endpoints:
+  - name: timothybrits.co.za
+    group: Sites
+    url: https://timothybrits.co.za/health
+    <<: *defaults
+
+  - name: Lights On, Garsfontein
+    group: Sites
+    url: https://garsfontein.timothybrits.co.za/health
+    <<: *defaults
+
+  - name: MapCairn
+    group: MapCairn
+    url: https://mapcairn.com/health
+    <<: *defaults
+
+  - name: MapCairn docs
+    group: MapCairn
+    url: https://docs.mapcairn.com/health
+    <<: *defaults

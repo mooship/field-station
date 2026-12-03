@@ -1,0 +1,39 @@
+# Weekly, grouped into one pull request per ecosystem, and only for releases at least
+# seven days old (the repo's dependency age rule; see CLAUDE.md).
+version: 2
+updates:
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      containers:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore(deps)"
+
+  - package-ecosystem: docker
+    directory: /.github/trufflehog
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      scanner:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore(deps)"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore(deps)"
