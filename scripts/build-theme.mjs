@@ -27,7 +27,14 @@ function icon(name) {
   throw new Error(`theme/icons/${name}.(svg|png) not found`);
 }
 
+function font(name) {
+  const file = join(root, "theme", "fonts", `${name}.woff2`);
+  if (!existsSync(file)) throw new Error(`theme/fonts/${name}.woff2 not found`);
+  return `data:font/woff2;base64,${readFileSync(file).toString("base64")}`;
+}
+
 const css = readFileSync(join(root, "theme", "theme.css"), "utf8")
+  .replace(/\{\{font:([a-z0-9-]+)\}\}/g, (_, name) => font(name))
   .replace(/\{\{icon:([a-z0-9-]+)\}\}/g, (_, name) => icon(name))
   .trimEnd();
 if (css.includes("$")) throw new Error("theme.css must not contain '$': Gatus substitutes it.");
