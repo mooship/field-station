@@ -4,12 +4,6 @@ storage:
   type: sqlite
   path: /data/data.db
 
-# Alerts: Telegram, credentials from .env (see .env.example). Not set up yet = no alerts sent.
-alerting:
-  telegram:
-    token: "${TELEGRAM_BOT_TOKEN}"
-    id: "${TELEGRAM_CHAT_ID}"
-
 # Defaults merged into every endpoint below.
 x-endpoint-defaults: &defaults
   interval: 1m
@@ -18,11 +12,6 @@ x-endpoint-defaults: &defaults
     - "[BODY].status == ok"
     - "[RESPONSE_TIME] < 2000"
     - "[CERTIFICATE_EXPIRATION] > 168h"
-  alerts:
-    - type: telegram
-      failure-threshold: 3
-      success-threshold: 2
-      send-on-resolved: true
 
 endpoints:
   - name: timothybrits.co.za
