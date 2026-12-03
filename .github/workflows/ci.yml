@@ -31,15 +31,16 @@ jobs:
       - name: Gatus starts and loads the config
         run: |
           docker compose up -d
-          for i in $(seq 1 30); do
-            curl -fsS http://127.0.0.1:3001/api/v1/endpoints/statuses >/dev/null 2>&1 && break
+          # Gatus answers before its first checks run, so wait for endpoints to appear.
+          count=0
+          for i in $(seq 1 40); do
+            count=$(curl -fsS http://127.0.0.1:3001/api/v1/endpoints/statuses 2>/dev/null \
+              | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).length)}catch{console.log(0)}})')
+            [ "$count" -ge 1 ] && break
             sleep 2
           done
-          curl -fsS http://127.0.0.1:3001/api/v1/endpoints/statuses | node -e '
-            let s=""; process.stdin.on("data",d=>s+=d).on("end",()=>{
-              const n=JSON.parse(s).length;
-              if(n<1){console.error("no endpoints loaded");process.exit(1)}
-              console.log(n+" endpoints loaded")})'
+          echo "$count endpoints loaded"
+          [ "$count" -ge 1 ]
           if docker compose logs gatus | grep -i -E "panic|fatal|invalid|cannot unmarshal"; then exit 1; fi
 
       - name: Logs on failure
