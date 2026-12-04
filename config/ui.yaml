@@ -156,3 +156,7 @@ ui:
       :root:root main h1 + p::after { content: var(--status); display: block; margin-top: 0.25rem; }
       :root:root main:not(:has(.endpoint)) h1 + p::after { content: none; }
     }
+
+    /* Gatus parks its (hidden) tooltip off-screen at a fixed position, which widens the page and lets it
+       scroll sideways on phones. Containing it in #global and clipping sideways overflow removes that. */
+    :root:root #global { position: relative; overflow-x: clip; }
