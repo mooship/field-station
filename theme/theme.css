@@ -129,7 +129,20 @@ header { background: hsl(var(--card)); }
   * { transition: none !important; }
 }
 
-/* Overall state, drawn from the cards themselves: shown once cards exist, red if any is unhealthy. */
-:root:root main h1 + p::after { content: "  ·  All systems operational"; color: hsl(var(--ok)); font-weight: 600; }
-:root:root main:has(.endpoint .rounded-full.bg-red-500) h1 + p::after { content: "  ·  Something is down"; color: hsl(var(--down)); }
+/* Filter and sort dropdowns share one width and one label width, so the two rows line up. */
+:root:root main div.relative:has(> button.justify-between) { flex: 1 1 0%; width: auto; }
+:root:root main label.whitespace-nowrap:has(+ div.relative > button.justify-between) { min-width: 4.5rem; }
+@media (min-width: 640px) {
+  :root:root main div.relative:has(> button.justify-between) { flex: none; width: 10rem; }
+}
+
+/* Overall state, drawn from the cards themselves: shown once cards exist, red if any is unhealthy.
+   On narrow screens it moves to its own line, so the phrase never breaks in the middle. */
+:root:root main h1 + p { --status: "All systems operational"; --status-color: hsl(var(--ok)); }
+:root:root main:has(.endpoint .rounded-full.bg-red-500) h1 + p { --status: "Something is down"; --status-color: hsl(var(--down)); }
+:root:root main h1 + p::after { content: "  ·  " var(--status); color: var(--status-color); font-weight: 600; white-space: nowrap; }
 :root:root main:not(:has(.endpoint)) h1 + p::after { content: none; }
+@media (max-width: 639px) {
+  :root:root main h1 + p::after { content: var(--status); display: block; margin-top: 0.25rem; }
+  :root:root main:not(:has(.endpoint)) h1 + p::after { content: none; }
+}
