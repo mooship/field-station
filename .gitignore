@@ -17,3 +17,4 @@ CLAUDE.local.md
 .DS_Store
 node_modules/
 .playwright-mcp/
+AGENTS.local.md

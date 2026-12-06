@@ -1,40 +1,23 @@
-# Field Station
+@AGENTS.md
 
-A Gatus uptime dashboard in a container, monitoring the `/health` endpoint of my web projects. Single maintainer, private to a tailnet, public repo. Claude Code is the only tool used here, so this file is the single source of instructions.
+## Project skills and agents
 
-## Layout
-
-- `compose.yaml`: the container, pinned by version and digest. Loopback port 3001 only.
-- `config/endpoints.yaml`: what is monitored. Hand-edited.
-- `config/ui.yaml`: generated from `theme/` by `scripts/build-theme.mjs`. Never edit by hand.
-- `theme/`: `theme.css`, `brand.svg`, `icons/` (one favicon per monitored site).
-- `.claude/skills/`: the procedures; load the one that matches the task. `.claude/agents/`: `implementer` and `fresh-eyes-reviewer`, both `sonnet`.
-
-## Commands
-
-```bash
-node scripts/build-theme.mjs --check   # must pass; run without --check after editing theme/
-docker compose config -q               # validate compose.yaml
-docker compose up -d && docker compose logs --tail 50 gatus   # run and look for config errors
-```
-
-## The `/health` contract
-
-A web project is monitored only if `GET /health` returns 200 with JSON `{"status":"ok"}`, `Cache-Control: no-store`, and nothing else: no database, secrets, version or user data. Liveness only. The skill `add-health-endpoint` is the standard recipe for adding it to a project.
-
-## Rules
-
-- **No secrets, ever.** This repo is public. No tokens, webhook URLs, passwords or private hostnames in any file, commit message or PR. Alert credentials, if added later, come from environment variables (`${NAME}` in Gatus config) kept out of git (`.env` is ignored); only names go in `.env.example`.
-- **Dependency age.** Never upgrade the Gatus image, a GitHub Action or any dependency to a release published less than 7 days ago. Dependabot is configured with a 7-day cooldown; do not work around it. Pin the image by digest and actions by commit SHA.
-- **Data is state.** `data/` holds the check history. Never delete or commit it without asking.
-- **Theme.** CSS goes through Gatus's HSL variables with the `:root:root` specificity trick, because Gatus loads its own stylesheet after `custom.css`. No `$` in `theme.css` (Gatus substitutes environment variables). Data URIs do not work for favicon links; the logo and card icons are fine.
-- **Verify visually.** After a theme change, load the dashboard in light and dark mode and look at it before calling it done.
-- **Commits and PRs.** Conventional Commits. Work on a branch, open a PR, let CI pass, squash-merge. No assistant attribution in PR text. Issues and PRs are public: plain facts, neutral voice, no personal details.
-
-## Autonomy
-
-Work end to end without asking: change config or theme, run the checks, open the PR and merge it when every required check is green. Stop and ask only for the human-only steps: anything that publishes, changes who may publish, approves a deployment, touches credentials, or deletes `data/`.
+The skills in `.claude/skills/` (`add-endpoint`, `add-health-endpoint`, `restyle`, `upgrade-gatus`, `land-pr`, `delete-first`, `triage-dependency-pr`) are the procedures behind `AGENTS.md`; load the one that matches the task before you start. The agents `implementer`, `fresh-eyes-reviewer`, `lean-reviewer` and `security-reviewer` in `.claude/agents/` run `sonnet`. Where a skill and `AGENTS.md` disagree, `AGENTS.md` wins.
 
 ## Models
 
-`haiku` for mechanical checks, `sonnet` by default (implementation, reviews), `opus` only for a hard, consequential question after `sonnet` has failed. Set the model on every `Agent` call; leaving it out inherits the session's model.
+In Claude Code the tiers are `haiku` (small and fast), `sonnet` (default) and `opus` (most capable). Set the `model` parameter of every `Agent` call on purpose: leaving it out inherits the session's model.
+
+`fable` is the model above them: never start a `fable` agent or set `model: fable` unless the user has authorised it for this task in words. If you think a task needs it, say why and ask.
+
+## Workflows
+
+Use the Workflow tool only when a task has a real pipeline or saves real work over doing it directly. If `ultracode` is not already on for the session, state the rough shape and cost in one or two sentences and wait for a go-ahead.
+
+## Personal preferences
+
+Claude Code also reads `CLAUDE.local.md` (git-ignored) for your own working style. A personal preference never overrides a rule in `AGENTS.md`.
+
+## Editing the instruction files
+
+This file and `AGENTS.md` load into every session, so each line costs context. Keep each under about 200 lines, state rules as specific, checkable instructions, and put a procedure that matters for one task in a skill. Do not import long documents with `@`. Rules that must hold every time belong in a hook or a check, not only in prose. When a rule changes, change it in one place and remove the old wording.
