@@ -80,10 +80,10 @@ h1 { font-weight: 650; }
 /* Header: a timber signboard with an ochre stripe. */
 :root:root header { background: hsl(var(--sign)); border-bottom: 4px solid hsl(var(--warn)); }
 :root:root header, :root:root header * { color: hsl(var(--sign-foreground)); }
+:root:root header img { height: 2.25rem; width: auto; }
 
 /* Survey-contour backdrop, faint enough to read as paper rather than pattern. */
 :root:root .dashboard-container { background-image: url("{{icon:contours}}"); background-size: cover; background-position: center; }
-:root:root header img { height: 2.25rem; width: auto; }
 :root:root footer a { color: hsl(var(--primary)); }
 
 /* Cards: flat, hairline edge, no lift. */
