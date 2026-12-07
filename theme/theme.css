@@ -4,58 +4,61 @@
    Gatus substitutes environment variables in its config. */
 
 :root:root {
-  --background: 60 12% 95%;            /* stone */
-  --foreground: 52 14% 15%;            /* bark */
-  --card: 0 0% 100%;
-  --card-foreground: 52 14% 15%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 52 14% 15%;
-  --primary: 97 30% 31%;               /* moss */
+  --background: 40 28% 90%;            /* sand */
+  --foreground: 30 22% 14%;            /* bark */
+  --card: 42 45% 97%;                  /* log paper */
+  --card-foreground: 30 22% 14%;
+  --popover: 42 45% 97%;
+  --popover-foreground: 30 22% 14%;
+  --primary: 98 30% 27%;               /* ranger green */
   --primary-foreground: 0 0% 100%;
-  --secondary: 60 9% 91%;
-  --secondary-foreground: 52 14% 15%;
-  --muted: 60 9% 91%;
-  --muted-foreground: 42 12% 34%;
-  --accent: 60 9% 91%;
-  --accent-foreground: 52 14% 15%;
+  --secondary: 40 22% 85%;
+  --secondary-foreground: 30 22% 14%;
+  --muted: 40 22% 85%;
+  --muted-foreground: 32 16% 32%;
+  --accent: 40 22% 85%;
+  --accent-foreground: 30 22% 14%;
   --destructive: 13 62% 42%;           /* terracotta */
   --destructive-foreground: 0 0% 100%;
-  --border: 60 8% 86%;
-  --input: 60 8% 82%;
-  --ring: 97 30% 31%;
+  --border: 38 20% 79%;
+  --input: 38 20% 74%;
+  --ring: 98 30% 27%;
   --radius: 0.625rem;
-  --ok: 97 32% 36%;                    /* moss */
-  --ok-soft: 97 28% 52%;
+  --ok: 98 34% 34%;                    /* moss */
+  --ok-soft: 98 28% 50%;
   --down: 13 62% 46%;                  /* terracotta */
-  --warn: 37 80% 44%;                  /* ochre */
+  --warn: 36 82% 42%;                  /* ochre */
+  --sign: 28 24% 16%;                  /* timber signboard */
+  --sign-foreground: 40 30% 90%;
   --sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 :root:root.dark {
-  --background: 60 7% 10%;
-  --foreground: 42 28% 90%;
-  --card: 60 7% 13%;
-  --card-foreground: 42 28% 90%;
-  --popover: 60 7% 13%;
-  --popover-foreground: 42 28% 90%;
-  --primary: 97 28% 62%;
-  --primary-foreground: 60 7% 10%;
-  --secondary: 58 6% 19%;
-  --secondary-foreground: 42 28% 90%;
-  --muted: 58 6% 19%;
-  --muted-foreground: 42 14% 66%;
-  --accent: 58 6% 19%;
-  --accent-foreground: 42 28% 90%;
+  --background: 30 14% 9%;
+  --foreground: 40 30% 88%;
+  --card: 30 12% 12%;
+  --card-foreground: 40 30% 88%;
+  --popover: 30 12% 12%;
+  --popover-foreground: 40 30% 88%;
+  --primary: 92 30% 60%;
+  --primary-foreground: 30 14% 9%;
+  --secondary: 32 10% 18%;
+  --secondary-foreground: 40 30% 88%;
+  --muted: 32 10% 18%;
+  --muted-foreground: 40 16% 66%;
+  --accent: 32 10% 18%;
+  --accent-foreground: 40 30% 88%;
   --destructive: 13 58% 56%;
-  --destructive-foreground: 60 7% 10%;
-  --border: 55 6% 25%;
-  --input: 55 6% 25%;
-  --ring: 97 28% 62%;
-  --ok: 97 30% 50%;
-  --ok-soft: 97 28% 64%;
+  --destructive-foreground: 30 14% 9%;
+  --border: 32 10% 23%;
+  --input: 32 10% 23%;
+  --ring: 92 30% 60%;
+  --ok: 95 30% 50%;
+  --ok-soft: 95 28% 64%;
   --down: 13 58% 58%;
   --warn: 38 74% 56%;
+  --sign: 28 22% 11%;
 }
 
 /* Type: Inter for reading, JetBrains Mono for measurements (both OFL, bundled in theme/fonts/
@@ -74,8 +77,13 @@ h1 { font-weight: 650; }
 /* The group name repeats what the page already says; keep only the hostname. */
 .endpoint .text-muted-foreground > span:nth-child(-n+2) { display: none; }
 
-header { background: hsl(var(--card)); }
+/* Header: a timber signboard with an ochre stripe. */
+:root:root header { background: hsl(var(--sign)); border-bottom: 4px solid hsl(var(--warn)); }
+:root:root header, :root:root header * { color: hsl(var(--sign-foreground)); }
 :root:root header img { height: 2.25rem; width: auto; }
+
+/* Survey-contour backdrop, faint enough to read as paper rather than pattern. */
+:root:root .dashboard-container { background-image: url("{{icon:contours}}"); background-size: cover; background-position: center; }
 :root:root footer a { color: hsl(var(--primary)); }
 
 /* Cards: flat, hairline edge, no lift. */
@@ -137,15 +145,12 @@ header { background: hsl(var(--card)); }
 }
 
 /* Overall state, drawn from the cards themselves: shown once cards exist, red if any is unhealthy.
-   On narrow screens it moves to its own line, so the phrase never breaks in the middle. */
-:root:root main h1 + p { --status: "All systems operational"; --status-color: hsl(var(--ok)); }
+   Gatus always prints a subheading and falls back to its own text when ours is empty, so the
+   paragraph's own text is hidden and only the status is shown. */
+:root:root main h1 + p { --status: "All clear"; --status-color: hsl(var(--ok)); font-size: 0; line-height: 0; }
 :root:root main:has(.endpoint .rounded-full.bg-red-500) h1 + p { --status: "Something is down"; --status-color: hsl(var(--down)); }
-:root:root main h1 + p::after { content: "  ·  " var(--status); color: var(--status-color); font-weight: 600; white-space: nowrap; }
+:root:root main h1 + p::after { content: var(--status); color: var(--status-color); font-size: 1rem; line-height: 1.5rem; font-weight: 600; white-space: nowrap; }
 :root:root main:not(:has(.endpoint)) h1 + p::after { content: none; }
-@media (max-width: 639px) {
-  :root:root main h1 + p::after { content: var(--status); display: block; margin-top: 0.25rem; }
-  :root:root main:not(:has(.endpoint)) h1 + p::after { content: none; }
-}
 
 /* Gatus parks its (hidden) tooltip off-screen at a fixed position, which widens the page and lets it
    scroll sideways on phones. Containing it in #global and clipping sideways overflow removes that. */
