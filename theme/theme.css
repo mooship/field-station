@@ -145,15 +145,12 @@ h1 { font-weight: 650; }
 }
 
 /* Overall state, drawn from the cards themselves: shown once cards exist, red if any is unhealthy.
-   On narrow screens it moves to its own line, so the phrase never breaks in the middle. */
-:root:root main h1 + p { --status: "All clear"; --status-color: hsl(var(--ok)); }
+   Gatus always prints a subheading and falls back to its own text when ours is empty, so the
+   paragraph's own text is hidden and only the status is shown. */
+:root:root main h1 + p { --status: "All clear"; --status-color: hsl(var(--ok)); font-size: 0; line-height: 0; }
 :root:root main:has(.endpoint .rounded-full.bg-red-500) h1 + p { --status: "Something is down"; --status-color: hsl(var(--down)); }
-:root:root main h1 + p::after { content: "  ·  " var(--status); color: var(--status-color); font-weight: 600; white-space: nowrap; }
+:root:root main h1 + p::after { content: var(--status); color: var(--status-color); font-size: 1rem; line-height: 1.5rem; font-weight: 600; white-space: nowrap; }
 :root:root main:not(:has(.endpoint)) h1 + p::after { content: none; }
-@media (max-width: 639px) {
-  :root:root main h1 + p::after { content: var(--status); display: block; margin-top: 0.25rem; }
-  :root:root main:not(:has(.endpoint)) h1 + p::after { content: none; }
-}
 
 /* Gatus parks its (hidden) tooltip off-screen at a fixed position, which widens the page and lets it
    scroll sideways on phones. Containing it in #global and clipping sideways overflow removes that. */

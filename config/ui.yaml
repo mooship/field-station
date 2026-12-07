@@ -4,7 +4,7 @@ ui:
   header: Field Station
   description: Uptime for my sites.
   dashboard-heading: Station Log
-  dashboard-subheading: Checked every minute
+  dashboard-subheading: " "
   # No favicon here: Gatus drops data: URIs from <link> tags, so the logo is the only mark.
   logo: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ctitle%3EField%20Station%3C%2Ftitle%3E%3Cstyle%3E.t%7Bfill%3A%234F6B3A%7D.a%7Bfill%3A%23E8E0BE%7D.m%7Bfill%3A%23CFC49A%7D.e%7Bfill%3A%232B2A24%7D%40media%20(prefers-color-scheme%3Adark)%7B.t%7Bfill%3A%2397B67A%7D.a%7Bfill%3A%231F2419%7D.m%7Bfill%3A%23323A28%7D.e%7Bfill%3A%2397B67A%7D%7D%3C%2Fstyle%3E%3Crect%20class%3D%22t%22%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%2F%3E%3Ccircle%20class%3D%22a%22%20cx%3D%2224%22%20cy%3D%2214%22%20r%3D%223%22%2F%3E%3Ccircle%20class%3D%22a%22%20cx%3D%2240%22%20cy%3D%2214%22%20r%3D%223%22%2F%3E%3Cpath%20class%3D%22a%22%20d%3D%22M32%2010.5c5.6%200%209.2%204%209.2%209%200%203.4-1.7%206.2-4.4%207.9C40%2033%2041.6%2043%2042.6%2054H21.4C22.4%2043%2024%2033%2027.2%2027.4c-2.7-1.7-4.4-4.5-4.4-7.9%200-5%203.6-9%209.2-9z%22%2F%3E%3Cellipse%20class%3D%22m%22%20cx%3D%2232%22%20cy%3D%2242%22%20rx%3D%224.6%22%20ry%3D%228.6%22%2F%3E%3Cellipse%20class%3D%22e%22%20cx%3D%2227.6%22%20cy%3D%2219.6%22%20rx%3D%222.7%22%20ry%3D%222.3%22%20transform%3D%22rotate(-14%2027.6%2019.6)%22%2F%3E%3Cellipse%20class%3D%22e%22%20cx%3D%2236.4%22%20cy%3D%2219.6%22%20rx%3D%222.7%22%20ry%3D%222.3%22%20transform%3D%22rotate(14%2036.4%2019.6)%22%2F%3E%3Cpath%20class%3D%22e%22%20d%3D%22M30.4%2025h3.2L32%2027.4z%22%2F%3E%3C%2Fsvg%3E"
   custom-css: |
@@ -155,15 +155,12 @@ ui:
     }
 
     /* Overall state, drawn from the cards themselves: shown once cards exist, red if any is unhealthy.
-       On narrow screens it moves to its own line, so the phrase never breaks in the middle. */
-    :root:root main h1 + p { --status: "All clear"; --status-color: hsl(var(--ok)); }
+       Gatus always prints a subheading and falls back to its own text when ours is empty, so the
+       paragraph's own text is hidden and only the status is shown. */
+    :root:root main h1 + p { --status: "All clear"; --status-color: hsl(var(--ok)); font-size: 0; line-height: 0; }
     :root:root main:has(.endpoint .rounded-full.bg-red-500) h1 + p { --status: "Something is down"; --status-color: hsl(var(--down)); }
-    :root:root main h1 + p::after { content: "  ·  " var(--status); color: var(--status-color); font-weight: 600; white-space: nowrap; }
+    :root:root main h1 + p::after { content: var(--status); color: var(--status-color); font-size: 1rem; line-height: 1.5rem; font-weight: 600; white-space: nowrap; }
     :root:root main:not(:has(.endpoint)) h1 + p::after { content: none; }
-    @media (max-width: 639px) {
-      :root:root main h1 + p::after { content: var(--status); display: block; margin-top: 0.25rem; }
-      :root:root main:not(:has(.endpoint)) h1 + p::after { content: none; }
-    }
 
     /* Gatus parks its (hidden) tooltip off-screen at a fixed position, which widens the page and lets it
        scroll sideways on phones. Containing it in #global and clipping sideways overflow removes that. */

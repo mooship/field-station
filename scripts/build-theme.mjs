@@ -48,7 +48,7 @@ ui:
   header: Field Station
   description: Uptime for my sites.
   dashboard-heading: Station Log
-  dashboard-subheading: Checked every minute
+  dashboard-subheading: " "
   # No favicon here: Gatus drops data: URIs from <link> tags, so the logo is the only mark.
   logo: "${brand}"
   custom-css: |
