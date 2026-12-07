@@ -3,7 +3,7 @@ ui:
   title: Field Station
   header: Field Station
   description: Uptime for my sites.
-  dashboard-heading: Field Log
+  dashboard-heading: Station Log
   dashboard-subheading: Checked every minute
   # No favicon here: Gatus drops data: URIs from <link> tags, so the logo is the only mark.
   logo: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ctitle%3EField%20Station%3C%2Ftitle%3E%3Cstyle%3E.t%7Bfill%3A%234F6B3A%7D.a%7Bfill%3A%23E8E0BE%7D.m%7Bfill%3A%23CFC49A%7D.e%7Bfill%3A%232B2A24%7D%40media%20(prefers-color-scheme%3Adark)%7B.t%7Bfill%3A%2397B67A%7D.a%7Bfill%3A%231F2419%7D.m%7Bfill%3A%23323A28%7D.e%7Bfill%3A%2397B67A%7D%7D%3C%2Fstyle%3E%3Crect%20class%3D%22t%22%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%2F%3E%3Ccircle%20class%3D%22a%22%20cx%3D%2224%22%20cy%3D%2214%22%20r%3D%223%22%2F%3E%3Ccircle%20class%3D%22a%22%20cx%3D%2240%22%20cy%3D%2214%22%20r%3D%223%22%2F%3E%3Cpath%20class%3D%22a%22%20d%3D%22M32%2010.5c5.6%200%209.2%204%209.2%209%200%203.4-1.7%206.2-4.4%207.9C40%2033%2041.6%2043%2042.6%2054H21.4C22.4%2043%2024%2033%2027.2%2027.4c-2.7-1.7-4.4-4.5-4.4-7.9%200-5%203.6-9%209.2-9z%22%2F%3E%3Cellipse%20class%3D%22m%22%20cx%3D%2232%22%20cy%3D%2242%22%20rx%3D%224.6%22%20ry%3D%228.6%22%2F%3E%3Cellipse%20class%3D%22e%22%20cx%3D%2227.6%22%20cy%3D%2219.6%22%20rx%3D%222.7%22%20ry%3D%222.3%22%20transform%3D%22rotate(-14%2027.6%2019.6)%22%2F%3E%3Cellipse%20class%3D%22e%22%20cx%3D%2236.4%22%20cy%3D%2219.6%22%20rx%3D%222.7%22%20ry%3D%222.3%22%20transform%3D%22rotate(14%2036.4%2019.6)%22%2F%3E%3Cpath%20class%3D%22e%22%20d%3D%22M30.4%2025h3.2L32%2027.4z%22%2F%3E%3C%2Fsvg%3E"
@@ -14,58 +14,61 @@ ui:
        Gatus substitutes environment variables in its config. */
 
     :root:root {
-      --background: 60 12% 95%;            /* stone */
-      --foreground: 52 14% 15%;            /* bark */
-      --card: 0 0% 100%;
-      --card-foreground: 52 14% 15%;
-      --popover: 0 0% 100%;
-      --popover-foreground: 52 14% 15%;
-      --primary: 97 30% 31%;               /* moss */
+      --background: 40 28% 90%;            /* sand */
+      --foreground: 30 22% 14%;            /* bark */
+      --card: 42 45% 97%;                  /* log paper */
+      --card-foreground: 30 22% 14%;
+      --popover: 42 45% 97%;
+      --popover-foreground: 30 22% 14%;
+      --primary: 98 30% 27%;               /* ranger green */
       --primary-foreground: 0 0% 100%;
-      --secondary: 60 9% 91%;
-      --secondary-foreground: 52 14% 15%;
-      --muted: 60 9% 91%;
-      --muted-foreground: 42 12% 34%;
-      --accent: 60 9% 91%;
-      --accent-foreground: 52 14% 15%;
+      --secondary: 40 22% 85%;
+      --secondary-foreground: 30 22% 14%;
+      --muted: 40 22% 85%;
+      --muted-foreground: 32 16% 32%;
+      --accent: 40 22% 85%;
+      --accent-foreground: 30 22% 14%;
       --destructive: 13 62% 42%;           /* terracotta */
       --destructive-foreground: 0 0% 100%;
-      --border: 60 8% 86%;
-      --input: 60 8% 82%;
-      --ring: 97 30% 31%;
+      --border: 38 20% 79%;
+      --input: 38 20% 74%;
+      --ring: 98 30% 27%;
       --radius: 0.625rem;
-      --ok: 97 32% 36%;                    /* moss */
-      --ok-soft: 97 28% 52%;
+      --ok: 98 34% 34%;                    /* moss */
+      --ok-soft: 98 28% 50%;
       --down: 13 62% 46%;                  /* terracotta */
-      --warn: 37 80% 44%;                  /* ochre */
+      --warn: 36 82% 42%;                  /* ochre */
+      --sign: 28 24% 16%;                  /* timber signboard */
+      --sign-foreground: 40 30% 90%;
       --sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       --mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     }
 
     :root:root.dark {
-      --background: 60 7% 10%;
-      --foreground: 42 28% 90%;
-      --card: 60 7% 13%;
-      --card-foreground: 42 28% 90%;
-      --popover: 60 7% 13%;
-      --popover-foreground: 42 28% 90%;
-      --primary: 97 28% 62%;
-      --primary-foreground: 60 7% 10%;
-      --secondary: 58 6% 19%;
-      --secondary-foreground: 42 28% 90%;
-      --muted: 58 6% 19%;
-      --muted-foreground: 42 14% 66%;
-      --accent: 58 6% 19%;
-      --accent-foreground: 42 28% 90%;
+      --background: 30 14% 9%;
+      --foreground: 40 30% 88%;
+      --card: 30 12% 12%;
+      --card-foreground: 40 30% 88%;
+      --popover: 30 12% 12%;
+      --popover-foreground: 40 30% 88%;
+      --primary: 92 30% 60%;
+      --primary-foreground: 30 14% 9%;
+      --secondary: 32 10% 18%;
+      --secondary-foreground: 40 30% 88%;
+      --muted: 32 10% 18%;
+      --muted-foreground: 40 16% 66%;
+      --accent: 32 10% 18%;
+      --accent-foreground: 40 30% 88%;
       --destructive: 13 58% 56%;
-      --destructive-foreground: 60 7% 10%;
-      --border: 55 6% 25%;
-      --input: 55 6% 25%;
-      --ring: 97 28% 62%;
-      --ok: 97 30% 50%;
-      --ok-soft: 97 28% 64%;
+      --destructive-foreground: 30 14% 9%;
+      --border: 32 10% 23%;
+      --input: 32 10% 23%;
+      --ring: 92 30% 60%;
+      --ok: 95 30% 50%;
+      --ok-soft: 95 28% 64%;
       --down: 13 58% 58%;
       --warn: 38 74% 56%;
+      --sign: 28 22% 11%;
     }
 
     /* Type: Inter for reading, JetBrains Mono for measurements (both OFL, bundled in theme/fonts/
@@ -84,7 +87,12 @@ ui:
     /* The group name repeats what the page already says; keep only the hostname. */
     .endpoint .text-muted-foreground > span:nth-child(-n+2) { display: none; }
 
-    header { background: hsl(var(--card)); }
+    /* Header: a timber signboard with an ochre stripe. */
+    :root:root header { background: hsl(var(--sign)); border-bottom: 4px solid hsl(var(--warn)); }
+    :root:root header, :root:root header * { color: hsl(var(--sign-foreground)); }
+
+    /* Survey-contour backdrop, faint enough to read as paper rather than pattern. */
+    :root:root .dashboard-container { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%237a6232%22%20stroke-opacity%3D%220.28%22%20stroke-width%3D%221.6%22%3E%3Cpath%20d%3D%22M1180%20120c120-40%20250%2030%20280%20140s-40%20230-160%20270-270%200-310-110%2070-260%20190-300z%22%2F%3E%3Cpath%20d%3D%22M1190%20175c90-28%20185%2024%20205%20105s-30%20170-120%20200-200%200-230-80%2050-195%20145-225z%22%2F%3E%3Cpath%20d%3D%22M1200%20230c60-18%20120%2018%20132%2072s-22%20112-82%20132-134%200-154-52%2036-134%20104-152z%22%2F%3E%3Cpath%20d%3D%22M1215%20285c30-8%2060%2010%2066%2038s-12%2056-42%2066-66%200-76-26%2018-68%2052-78z%22%2F%3E%3Cpath%20d%3D%22M-40%20560c140-80%20330-40%20420%2080s60%20280-80%20340-340%2020-420-110%200-240%2080-310z%22%2F%3E%3Cpath%20d%3D%22M0%20610c110-60%20260-30%20330%2062s48%20222-62%20270-268%2016-332-86%200-190%2064-246z%22%2F%3E%3Cpath%20d%3D%22M50%20665c80-42%20190-20%20240%2046s34%20160-44%20194-190%2012-236-62%200-136%2040-178z%22%2F%3E%3Cpath%20d%3D%22M560%2020c100%2030%20140%20110%20100%20190s-170%2090-260%2040-100-150-30-210%20120-50%20190-20z%22%2F%3E%3Cpath%20d%3D%22M570%2070c70%2022%2098%2078%2070%20134s-120%2064-184%2028-70-106-20-148%2084-34%20134-14z%22%2F%3E%3Cpath%20d%3D%22M820%20640c130-30%20260%2040%20280%20150s-90%20200-210%20190-250-70-250-170%2070-140%20180-170z%22%2F%3E%3Cpath%20d%3D%22M830%20690c90-20%20180%2028%20194%20104s-62%20138-146%20130-172-48-172-116%2048-98%20124-118z%22%2F%3E%3Cpath%20d%3D%22M700%20520c150-60%20330-30%20420%2060s40%20190-110%20230-330%2020-420-60-10-170%20110-230z%22%2F%3E%3Cpath%20d%3D%22M730%20550c120-44%20270-20%20340%2048s28%20150-92%20180-270%2014-340-48-4-134%2092-180z%22%2F%3E%3Cpath%20d%3D%22M770%20585c90-30%20200-12%20250%2036s18%20108-70%20130-200%2010-250-36%206-98%2070-130z%22%2F%3E%3Cpath%20d%3D%22M820%20618c56-16%20124-4%20150%2024s6%2062-46%2076-122%206-150-22%202-60%2046-78z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); background-size: cover; background-position: center; }
     :root:root header img { height: 2.25rem; width: auto; }
     :root:root footer a { color: hsl(var(--primary)); }
 
@@ -148,7 +156,7 @@ ui:
 
     /* Overall state, drawn from the cards themselves: shown once cards exist, red if any is unhealthy.
        On narrow screens it moves to its own line, so the phrase never breaks in the middle. */
-    :root:root main h1 + p { --status: "All systems operational"; --status-color: hsl(var(--ok)); }
+    :root:root main h1 + p { --status: "All clear"; --status-color: hsl(var(--ok)); }
     :root:root main:has(.endpoint .rounded-full.bg-red-500) h1 + p { --status: "Something is down"; --status-color: hsl(var(--down)); }
     :root:root main h1 + p::after { content: "  ·  " var(--status); color: var(--status-color); font-weight: 600; white-space: nowrap; }
     :root:root main:not(:has(.endpoint)) h1 + p::after { content: none; }
