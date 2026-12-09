@@ -10,14 +10,6 @@ alerting:
     token: "${TELEGRAM_BOT_TOKEN}"
     id: "${TELEGRAM_CHAT_ID}"
 
-# The router reboots daily at 02:30 (about 5 minutes). Checks pause around it, with
-# padding either side, so the reboot does not raise alerts. Real outages in this window go unseen.
-maintenance:
-  enabled: true
-  start: "02:25"
-  duration: 15m
-  timezone: Africa/Johannesburg
-
 # Defaults merged into every endpoint below.
 x-endpoint-defaults: &defaults
   interval: 1m
