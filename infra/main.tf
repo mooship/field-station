@@ -104,7 +104,7 @@ resource "google_compute_instance" "vm" {
 # Alert at 50% and 100% of the budget. Spend should be zero.
 resource "google_billing_budget" "any_spend" {
   billing_account = var.billing_account_id
-  display_name    = "Status: any spend"
+  display_name    = "Okapi: any spend"
 
   budget_filter {
     projects               = ["projects/${var.project_number}"]
