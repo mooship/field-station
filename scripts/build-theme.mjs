@@ -47,7 +47,7 @@ ui:
   title: Field Station
   header: Field Station
   description: Uptime for my sites.
-  dashboard-heading: Station Log
+  dashboard-heading: Status
   # A blank subheading makes Gatus print its own text; the theme hides it and shows the status.
   dashboard-subheading: " "
   # No favicon here: Gatus drops data: URIs from <link> tags, so the logo is the only mark.

@@ -1,64 +1,61 @@
-/* Field Station theme for Gatus. Edit this file, then run `node scripts/build-theme.mjs`.
+/* Field Station theme for Gatus: neutral surfaces, one ink, colour only for status. Edit this file, then run `node scripts/build-theme.mjs`.
    Gatus exposes shadcn-style HSL variables, so colour changes go through them.
    `{{icon:NAME}}` becomes a data URI of theme/icons/NAME.(svg|png). Never use a dollar sign here:
    Gatus substitutes environment variables in its config. */
 
 :root:root {
-  --background: 40 28% 90%;            /* sand */
-  --foreground: 30 22% 14%;            /* bark */
-  --card: 42 45% 97%;                  /* log paper */
-  --card-foreground: 30 22% 14%;
-  --popover: 42 45% 97%;
-  --popover-foreground: 30 22% 14%;
-  --primary: 98 30% 27%;               /* ranger green */
-  --primary-foreground: 0 0% 100%;
-  --secondary: 40 22% 85%;
-  --secondary-foreground: 30 22% 14%;
-  --muted: 40 22% 85%;
-  --muted-foreground: 32 16% 32%;
-  --accent: 40 22% 85%;
-  --accent-foreground: 30 22% 14%;
-  --destructive: 13 62% 42%;           /* terracotta */
+  --background: 240 5% 96%;
+  --foreground: 240 10% 4%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 10% 4%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 10% 4%;
+  --primary: 240 6% 10%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 240 5% 93%;
+  --secondary-foreground: 240 10% 4%;
+  --muted: 240 5% 93%;
+  --muted-foreground: 240 4% 38%;
+  --accent: 240 5% 93%;
+  --accent-foreground: 240 10% 4%;
+  --destructive: 0 72% 46%;
   --destructive-foreground: 0 0% 100%;
-  --border: 38 20% 79%;
-  --input: 38 20% 74%;
-  --ring: 98 30% 27%;
-  --radius: 0.625rem;
-  --ok: 98 34% 34%;                    /* moss */
-  --ok-soft: 98 28% 50%;
-  --down: 13 62% 46%;                  /* terracotta */
-  --warn: 36 82% 42%;                  /* ochre */
-  --sign: 28 24% 16%;                  /* timber signboard */
-  --sign-foreground: 40 30% 90%;
+  --border: 240 6% 88%;
+  --input: 240 6% 84%;
+  --ring: 240 6% 10%;
+  --radius: 0.75rem;
+  --ok: 160 84% 30%;
+  --ok-soft: 158 64% 45%;
+  --down: 0 72% 46%;
+  --warn: 32 95% 40%;
   --sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 :root:root.dark {
-  --background: 30 14% 9%;
-  --foreground: 40 30% 88%;
-  --card: 30 12% 12%;
-  --card-foreground: 40 30% 88%;
-  --popover: 30 12% 12%;
-  --popover-foreground: 40 30% 88%;
-  --primary: 92 30% 60%;
-  --primary-foreground: 30 14% 9%;
-  --secondary: 32 10% 18%;
-  --secondary-foreground: 40 30% 88%;
-  --muted: 32 10% 18%;
-  --muted-foreground: 40 16% 66%;
-  --accent: 32 10% 18%;
-  --accent-foreground: 40 30% 88%;
-  --destructive: 13 58% 56%;
-  --destructive-foreground: 30 14% 9%;
-  --border: 32 10% 23%;
-  --input: 32 10% 23%;
-  --ring: 92 30% 60%;
-  --ok: 95 30% 50%;
-  --ok-soft: 95 28% 64%;
-  --down: 13 58% 58%;
-  --warn: 38 74% 56%;
-  --sign: 28 22% 11%;
+  --background: 240 6% 6%;
+  --foreground: 0 0% 95%;
+  --card: 240 5% 9%;
+  --card-foreground: 0 0% 95%;
+  --popover: 240 5% 9%;
+  --popover-foreground: 0 0% 95%;
+  --primary: 0 0% 95%;
+  --primary-foreground: 240 6% 8%;
+  --secondary: 240 4% 15%;
+  --secondary-foreground: 0 0% 95%;
+  --muted: 240 4% 15%;
+  --muted-foreground: 240 5% 66%;
+  --accent: 240 4% 15%;
+  --accent-foreground: 0 0% 95%;
+  --destructive: 0 84% 64%;
+  --destructive-foreground: 240 6% 8%;
+  --border: 240 4% 16%;
+  --input: 240 4% 20%;
+  --ring: 0 0% 95%;
+  --ok: 158 64% 52%;
+  --ok-soft: 158 50% 62%;
+  --down: 0 84% 64%;
+  --warn: 38 92% 56%;
 }
 
 /* Type: Inter for reading, JetBrains Mono for measurements (both OFL, bundled in theme/fonts/
@@ -77,14 +74,12 @@ h1 { font-weight: 650; }
 /* The group name repeats what the page already says; keep only the hostname. */
 .endpoint .text-muted-foreground > span:nth-child(-n+2) { display: none; }
 
-/* Header: a timber signboard with an ochre stripe. */
-:root:root header { background: hsl(var(--sign)); border-bottom: 4px solid hsl(var(--warn)); }
-:root:root header, :root:root header * { color: hsl(var(--sign-foreground)); }
+/* Header: same surface as the cards, a hairline below. */
+:root:root header { background: hsl(var(--card)); border-bottom: 1px solid hsl(var(--border)); }
 :root:root header img { height: 2.25rem; width: auto; }
 
-/* Survey-contour backdrop, faint enough to read as paper rather than pattern. */
-:root:root .dashboard-container { background-image: url("{{icon:contours}}"); background-size: cover; background-position: center; }
-:root:root footer a { color: hsl(var(--primary)); }
+/* The footer link takes the text colour; Gatus's own green is faint in dark mode. */
+:root:root footer a { color: hsl(var(--foreground)); text-decoration: underline; text-underline-offset: 2px; }
 
 /* Cards: flat, hairline edge, no lift. */
 :root:root .endpoint {
@@ -92,15 +87,15 @@ h1 { font-weight: 650; }
   box-shadow: none;
   transform: none;
 }
-:root:root .endpoint:hover { box-shadow: none; transform: none; border-color: hsl(var(--primary) / 0.5); }
+:root:root .endpoint:hover { box-shadow: none; transform: none; border-color: hsl(var(--foreground) / 0.3); }
 
 /* Status pill: quieter, tinted rather than solid. */
 :root:root .endpoint .rounded-full.border {
   background-color: hsl(var(--ok) / 0.12);
-  color: hsl(var(--primary));
+  color: hsl(var(--ok));
   font-weight: 600;
 }
-:root:root .endpoint .rounded-full.border.bg-red-500 { background-color: hsl(var(--down) / 0.12); color: hsl(var(--down)); }
+:root:root .endpoint .rounded-full.border.bg-destructive { background-color: hsl(var(--down) / 0.12); color: hsl(var(--down)); }
 :root:root .endpoint .rounded-full.border.bg-yellow-500 { background-color: hsl(var(--warn) / 0.14); color: hsl(var(--warn)); }
 
 /* History bars: thinner gaps, square-ish, taller. */
@@ -108,7 +103,7 @@ h1 { font-weight: 650; }
 .endpoint .flex.gap-0\.5 > div { border-radius: 2px; height: 2rem; }
 
 /* :root:root outranks Gatus's own stylesheet, which loads after this one.
-   Status colours: moss, terracotta and ochre in place of traffic-light primaries. */
+   Status colours: emerald, red and amber, tuned for contrast in both modes. */
 :root:root .bg-green-500 { background-color: hsl(var(--ok)); }
 :root:root .bg-green-400 { background-color: hsl(var(--ok-soft)); }
 :root:root .bg-red-500, :root:root .bg-red-400 { background-color: hsl(var(--down)); }
@@ -148,7 +143,7 @@ h1 { font-weight: 650; }
    Gatus always prints a subheading and falls back to its own text when ours is empty, so the
    paragraph's own text is hidden and only the status is shown. */
 :root:root main h1 + p { --status: "All clear"; --status-color: hsl(var(--ok)); font-size: 0; line-height: 0; }
-:root:root main:has(.endpoint .rounded-full.bg-red-500) h1 + p { --status: "Something is down"; --status-color: hsl(var(--down)); }
+:root:root main:has(.endpoint .rounded-full.border.bg-destructive) h1 + p { --status: "Something is down"; --status-color: hsl(var(--down)); }
 :root:root main h1 + p::after { content: var(--status); color: var(--status-color); font-size: 1rem; line-height: 1.5rem; font-weight: 600; white-space: nowrap; }
 :root:root main:not(:has(.endpoint)) h1 + p::after { content: none; }
 
