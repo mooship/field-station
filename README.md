@@ -42,6 +42,17 @@ terraform apply
 
 Bootstrap, once per project: create the state bucket (`gcloud storage buckets create gs://<project>-tfstate --location us-east1 --uniform-bucket-level-access --public-access-prevention`, then `gcloud storage buckets update --versioning`) and enable `cloudresourcemanager.googleapis.com`, which Terraform needs before it can enable the other APIs. On a new VM, join the tailnet once with `sudo tailscale up --hostname=<vm name>` and `sudo tailscale serve --bg --https=443 3001`; the deploy timer does the rest. Changing Secure Boot or the service account stops the VM briefly during the apply.
 
+## Alerts
+
+Failures and recoveries are pushed to the iPhone through [ntfy.sh](https://ntfy.sh). The topic name is the only secret, so use a long random one and keep it out of git:
+
+```bash
+echo "NTFY_TOPIC=okapi-$(openssl rand -hex 16)" >> .env   # on the VM, in the clone
+docker compose up -d --force-recreate gatus
+```
+
+In the ntfy iOS app, tap **+** and subscribe to that topic on the default server. To test, run `curl -d "test" https://ntfy.sh/<topic>`. Anyone who learns the topic can read and send alerts: if it leaks, pick a new one.
+
 ## Change what is monitored
 
 Edit `config/endpoints.yaml`, then `docker compose restart gatus`. Every endpoint checks for a 200, `status` equal to `ok` in the JSON body, and a response under two seconds. A web project only belongs here once it serves `GET /health`; the contract is in [CLAUDE.md](CLAUDE.md).
