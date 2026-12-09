@@ -36,7 +36,7 @@ A web project is monitored only if `GET /health` returns 200 with JSON `{"status
 ## Rules
 
 - **No secrets, ever.** This repo is public. No tokens, webhook URLs, passwords or private hostnames in any file, commit message or PR. Alert credentials, if added later, come from environment variables (`${NAME}` in Gatus config) kept out of git (`.env` is ignored); only names go in `.env.example`.
-- **Dependency age.** Never upgrade the Gatus image, a GitHub Action or any dependency to a release published less than 7 days ago. Dependabot is configured with a 7-day cooldown; do not work around it. Pin the image by digest and actions by commit SHA.
+- **Pinning.** Pin the Gatus image by version and digest and GitHub Actions by commit SHA.
 - **Data is state.** `data/` holds the check history. Never delete or commit it without asking.
 - **Theme.** CSS goes through Gatus's HSL variables with the `:root:root` specificity trick, because Gatus loads its own stylesheet after `custom.css`. No `$` in `theme.css` (Gatus substitutes environment variables). Data URIs do not work for favicon links; the logo and card icons are fine.
 - **Verify visually.** After a theme change, load the dashboard in light and dark mode and look at it before calling it done.

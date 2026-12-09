@@ -63,7 +63,7 @@ Clone the repo and run `docker compose up -d`. History is the SQLite file in `da
 
 ## Upgrading
 
-The image is pinned by version and digest in `compose.yaml`. Dependabot proposes upgrades only for releases at least seven days old. See `.claude/skills/upgrade-gatus`.
+The image is pinned by version and digest in `compose.yaml`. Dependabot proposes upgrades weekly. See `.claude/skills/upgrade-gatus`.
 
 ## Licence
 
