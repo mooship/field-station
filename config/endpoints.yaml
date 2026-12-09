@@ -30,11 +30,6 @@ endpoints:
     url: https://timothybrits.co.za/health
     <<: *defaults
 
-  - name: Lights On, Garsfontein
-    group: Sites
-    url: https://garsfontein.timothybrits.co.za/health
-    <<: *defaults
-
   - name: MapCairn
     group: MapCairn
     url: https://mapcairn.com/health
