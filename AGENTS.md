@@ -4,7 +4,7 @@ Working rules for anyone, human or AI, who changes this repository. `CLAUDE.md` 
 
 ## About
 
-A Gatus uptime dashboard in a container, monitoring the `/health` endpoint of my web projects. Single maintainer, private to a tailnet, public repo.
+A Gatus uptime dashboard in a container, monitoring the `/health` endpoint of my web projects. Single maintainer, private to a tailnet, public repo. It runs on a Google Cloud e2-micro VM in US East, not on the home network, so home router reboots do not affect its checks.
 
 ## Layout
 
