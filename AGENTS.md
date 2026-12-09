@@ -18,6 +18,7 @@ A Gatus uptime dashboard in a container. It monitors the `/health` endpoint of t
 - `config/ui.yaml`: generated from `theme/` by `scripts/build-theme.mjs`. Never edit by hand.
 - `theme/`: `theme.css`, `brand.svg`, `icons/` (one favicon per monitored site).
 - `scripts/`: `build-theme.mjs`, and `deploy.sh`, which only the VM's timer runs; do not run it locally.
+- `infra/`: Terraform for the Google Cloud side (VM, IAM, firewall, APIs, budget) and `startup.sh`, which builds the VM. Plan and apply as in the README; never put a project ID, billing account or token in a committed file (`terraform.tfvars` and `backend.hcl` are ignored).
 - `.claude/skills/`: the procedures; load the one that matches the task. `.claude/agents/`: see `CLAUDE.md`.
 
 ## Commands
