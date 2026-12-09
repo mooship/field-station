@@ -6,7 +6,7 @@ Everything is configuration as code. What is monitored is `config/endpoints.yaml
 
 ## Run it
 
-Needs a container runtime ([OrbStack](https://orbstack.dev) on macOS) with `docker compose`.
+Needs a container runtime with `docker compose`.
 
 ```bash
 docker compose up -d      # start, and keep running (restart: always)
@@ -20,7 +20,16 @@ The dashboard listens on `127.0.0.1:3001` only. To reach it from other devices o
 tailscale serve --bg --https=443 3001
 ```
 
-Run OrbStack at login (`orbctl config set app.start_at_login true`) so the container comes back after a restart.
+## Hosting
+
+It runs on a Google Cloud `e2-micro` VM (Debian, `us-east1`, 30 GB standard disk) named `status`. The VM has no inbound firewall rules: SSH goes through Identity-Aware Proxy (`gcloud compute ssh status --tunnel-through-iap`) and the dashboard is served to the tailnet by `tailscale serve`. The repo is cloned on the VM and `docker compose up -d` runs from it.
+
+To deploy the latest `main`:
+
+```bash
+gcloud compute ssh status --zone us-east1-b --tunnel-through-iap \
+  --command 'cd ~/gatus && git pull --ff-only && docker compose up -d'
+```
 
 ## Change what is monitored
 
@@ -39,7 +48,7 @@ Site favicons on the cards are small files in `theme/icons/`, embedded as data U
 
 ## Move it to another machine
 
-Copy the repo and run `docker compose up -d`. History is the SQLite file in `data/`; copy that folder too to keep it.
+Clone the repo and run `docker compose up -d`. History is the SQLite file in `data/`: stop the container, copy that folder across, then start it.
 
 ## Upgrading
 
