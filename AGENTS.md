@@ -8,7 +8,7 @@ A Gatus uptime dashboard in a container. It monitors the `/health` endpoint of t
 
 ## Hosting
 
-- It runs on a Google Cloud e2-micro VM named `status` in `us-east1-b`, not on the home network, so home router outages do not affect its checks.
+- It runs on a Google Cloud e2-micro VM named `okapi` in `us-east1-b`, not on the home network, so home router outages do not affect its checks.
 - A systemd timer on the VM runs `scripts/deploy.sh` every 15 minutes: it fast-forwards to `main` and recreates the container if the commit changed. **A merge to `main` is a production deploy** within 15 minutes. Setup and logs are in the README, "Hosting".
 
 ## Layout
