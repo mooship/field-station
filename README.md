@@ -24,7 +24,7 @@ tailscale serve --bg --https=443 3001
 
 It runs on a Google Cloud `e2-micro` VM (Debian 13, `us-east1`, 30 GB standard disk, Secure Boot on) named `okapi`. The VM has no inbound firewall rules: SSH goes through Identity-Aware Proxy (`gcloud compute ssh okapi --tunnel-through-iap`) and the dashboard is served to the tailnet by `tailscale serve`.
 
-A systemd timer on the VM runs `scripts/deploy.sh` every 15 minutes as the `deploy` user: it fast-forwards the clone in `/opt/status/gatus` to `main` and recreates the container only when something changed, so a merged PR deploys itself. To deploy straight away: `sudo systemctl start status-deploy.service`. Logs: `journalctl -u status-deploy`.
+A systemd timer on the VM runs `scripts/deploy.sh` every 15 minutes as the `deploy` user: it fast-forwards the clone in `/opt/status/gatus` to `main` and recreates the container only when something changed, so a merged PR deploys itself. To deploy straight away: `sudo systemctl start okapi-deploy.service`. Logs: `journalctl -u okapi-deploy`.
 
 ### Infrastructure as code
 

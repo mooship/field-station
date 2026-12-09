@@ -43,14 +43,20 @@ if ! tailscale status >/dev/null 2>&1; then
   echo "Not on the tailnet yet: run 'sudo tailscale up --hostname=$NAME'." >&2
 fi
 
-cat >/etc/systemd/system/status-deploy.service <<UNIT
+# The units were called status-deploy before the rename; remove them so only one deployer runs.
+if [ -f /etc/systemd/system/status-deploy.timer ]; then
+  systemctl disable --now status-deploy.timer status-deploy.service 2>/dev/null || true
+  rm -f /etc/systemd/system/status-deploy.timer /etc/systemd/system/status-deploy.service
+fi
+
+cat >/etc/systemd/system/okapi-deploy.service <<UNIT
 [Service]
 Type=oneshot
 User=deploy
 SupplementaryGroups=docker
 ExecStart=$CLONE/scripts/deploy.sh
 UNIT
-cat >/etc/systemd/system/status-deploy.timer <<'UNIT'
+cat >/etc/systemd/system/okapi-deploy.timer <<'UNIT'
 [Timer]
 OnBootSec=2min
 OnUnitActiveSec=15min
@@ -58,4 +64,4 @@ OnUnitActiveSec=15min
 WantedBy=timers.target
 UNIT
 systemctl daemon-reload
-systemctl enable --now status-deploy.timer
+systemctl enable --now okapi-deploy.timer
