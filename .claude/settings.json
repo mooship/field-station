@@ -18,7 +18,9 @@
       "Bash(gh auth:*)",
       "Bash(rm -rf data:*)",
       "Read(.env)",
-      "Read(.env.*)"
+      "Read(.env.local)",
+      "Read(.env.production)",
+      "Read(.env.development)"
     ]
   }
 }
