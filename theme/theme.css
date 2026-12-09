@@ -1,4 +1,4 @@
-/* Field Station theme for Gatus: neutral surfaces, one ink, colour only for status. Edit this file, then run `node scripts/build-theme.mjs`.
+/* Status theme for Gatus: neutral surfaces, one ink, colour only for status. Edit this file, then run `node scripts/build-theme.mjs`.
    Gatus exposes shadcn-style HSL variables, so colour changes go through them.
    `{{icon:NAME}}` becomes a data URI of theme/icons/NAME.(svg|png). Never use a dollar sign here:
    Gatus substitutes environment variables in its config. */
