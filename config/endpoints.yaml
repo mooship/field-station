@@ -4,11 +4,13 @@ storage:
   type: sqlite
   path: /data/data.db
 
-# Alerts: Telegram, credentials from .env (see .env.example). Not set up yet = no alerts sent.
+# Alerts: push notifications through ntfy.sh. The topic acts as the password, so it comes from
+# .env (see README, Alerts), never from git. Not set = no alerts sent.
 alerting:
-  telegram:
-    token: "${TELEGRAM_BOT_TOKEN}"
-    id: "${TELEGRAM_CHAT_ID}"
+  ntfy:
+    url: https://ntfy.sh
+    topic: "${NTFY_TOPIC}"
+    priority: 4
 
 # Defaults merged into every endpoint below.
 x-endpoint-defaults: &defaults
@@ -19,7 +21,7 @@ x-endpoint-defaults: &defaults
     - "[RESPONSE_TIME] < 2000"
     - "[CERTIFICATE_EXPIRATION] > 168h"
   alerts:
-    - type: telegram
+    - type: ntfy
       failure-threshold: 3
       success-threshold: 2
       send-on-resolved: true
