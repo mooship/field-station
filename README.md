@@ -22,7 +22,7 @@ tailscale serve --bg --https=443 3001
 
 ## Hosting
 
-It runs on a Google Cloud `e2-micro` VM (Debian, `us-east1`, 30 GB standard disk) named `status`. The VM has no inbound firewall rules: SSH goes through Identity-Aware Proxy (`gcloud compute ssh status --tunnel-through-iap`) and the dashboard is served to the tailnet by `tailscale serve`. The repo is cloned on the VM and `docker compose up -d` runs from it.
+It runs on a Google Cloud `e2-micro` VM (Debian, `us-east1`, 30 GB standard disk) named `okapi`. The VM has no inbound firewall rules: SSH goes through Identity-Aware Proxy (`gcloud compute ssh okapi --tunnel-through-iap`) and the dashboard is served to the tailnet by `tailscale serve`. The repo is cloned on the VM and `docker compose up -d` runs from it.
 
 A systemd timer on the VM runs `scripts/deploy.sh` every 15 minutes: it fast-forwards to `main` and recreates the container only when something changed, so a merged PR deploys itself. To set it up on a new VM (as the user that owns the clone):
 

@@ -4,7 +4,12 @@ Working rules for anyone, human or AI, who changes this repository. `CLAUDE.md` 
 
 ## About
 
-A Gatus uptime dashboard in a container, monitoring the `/health` endpoint of my web projects. Single maintainer, private to a tailnet, public repo. It runs on a Google Cloud e2-micro VM in US East, not on the home network, so home router reboots do not affect its checks.
+A Gatus uptime dashboard in a container. It monitors the `/health` endpoint of the maintainer's web projects. Single maintainer; the dashboard is private to a tailnet; the repository is public.
+
+## Hosting
+
+- It runs on a Google Cloud e2-micro VM named `okapi` in `us-east1-b`, not on the home network, so home router outages do not affect its checks.
+- A systemd timer on the VM runs `scripts/deploy.sh` every 15 minutes: it fast-forwards to `main` and recreates the container if the commit changed. **A merge to `main` is a production deploy** within 15 minutes. Setup and logs are in the README, "Hosting".
 
 ## Layout
 
@@ -12,6 +17,7 @@ A Gatus uptime dashboard in a container, monitoring the `/health` endpoint of my
 - `config/endpoints.yaml`: what is monitored. Hand-edited.
 - `config/ui.yaml`: generated from `theme/` by `scripts/build-theme.mjs`. Never edit by hand.
 - `theme/`: `theme.css`, `brand.svg`, `icons/` (one favicon per monitored site).
+- `scripts/`: `build-theme.mjs`, and `deploy.sh`, which only the VM's timer runs; do not run it locally.
 - `.claude/skills/`: the procedures; load the one that matches the task. `.claude/agents/`: see `CLAUDE.md`.
 
 ## Commands
@@ -37,7 +43,7 @@ A web project is monitored only if `GET /health` returns 200 with JSON `{"status
 
 ## Autonomy
 
-Work end to end without asking: change config or theme, run the checks, open the PR and merge it when every required check is green. Stop and ask only for the human-only steps: anything that publishes, changes who may publish, approves a deployment, touches credentials, or deletes `data/`.
+Work end to end without asking: change config or theme, run the checks, open the PR and merge it when every required check is green. Stop and ask only for the human-only steps: anything that publishes, changes who may publish, approves a deployment, touches credentials, or deletes `data/`. Because a merge deploys, merge only a green head; to roll back, revert the PR.
 
 ## Engineering principles
 
