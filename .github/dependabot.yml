@@ -1,13 +1,10 @@
-# Weekly, grouped into one pull request per ecosystem, and only for releases at least
-# seven days old (the repo's dependency age rule; see CLAUDE.md).
+# Weekly, grouped into one pull request per ecosystem.
 version: 2
 updates:
   - package-ecosystem: docker-compose
     directory: /
     schedule:
       interval: weekly
-    cooldown:
-      default-days: 7
     groups:
       containers:
         patterns: ["*"]
@@ -18,8 +15,6 @@ updates:
     directory: /.github/trufflehog
     schedule:
       interval: weekly
-    cooldown:
-      default-days: 7
     groups:
       scanner:
         patterns: ["*"]
@@ -30,8 +25,6 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    cooldown:
-      default-days: 7
     groups:
       actions:
         patterns: ["*"]
@@ -42,8 +35,6 @@ updates:
     directory: /infra
     schedule:
       interval: weekly
-    cooldown:
-      default-days: 7
     groups:
       providers:
         patterns: ["*"]
