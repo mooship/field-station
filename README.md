@@ -22,29 +22,25 @@ tailscale serve --bg --https=443 3001
 
 ## Hosting
 
-It runs on a Google Cloud `e2-micro` VM (Debian, `us-east1`, 30 GB standard disk) named `okapi`. The VM has no inbound firewall rules: SSH goes through Identity-Aware Proxy (`gcloud compute ssh okapi --tunnel-through-iap`) and the dashboard is served to the tailnet by `tailscale serve`. The repo is cloned on the VM and `docker compose up -d` runs from it.
+It runs on a Google Cloud `e2-micro` VM (Debian 13, `us-east1`, 30 GB standard disk, Secure Boot on) named `okapi`. The VM has no inbound firewall rules: SSH goes through Identity-Aware Proxy (`gcloud compute ssh okapi --tunnel-through-iap`) and the dashboard is served to the tailnet by `tailscale serve`.
 
-A systemd timer on the VM runs `scripts/deploy.sh` every 15 minutes: it fast-forwards to `main` and recreates the container only when something changed, so a merged PR deploys itself. To set it up on a new VM (as the user that owns the clone):
+A systemd timer on the VM runs `scripts/deploy.sh` every 15 minutes as the `deploy` user: it fast-forwards the clone in `/opt/status/gatus` to `main` and recreates the container only when something changed, so a merged PR deploys itself. To deploy straight away: `sudo systemctl start status-deploy.service`. Logs: `journalctl -u status-deploy`.
+
+### Infrastructure as code
+
+[`infra/`](infra) is Terraform for everything in Google Cloud: the VM, its service account (log and metric writer only), the IAP firewall rule, the enabled APIs (including Recommender) and the spend alert. `infra/startup.sh` runs on every boot and builds the box: Docker, Tailscale, the clone and the deploy timer. State is in a versioned Cloud Storage bucket.
 
 ```bash
-sudo tee /etc/systemd/system/status-deploy.service >/dev/null <<UNIT
-[Service]
-Type=oneshot
-User=$USER
-SupplementaryGroups=docker
-ExecStart=$HOME/gatus/scripts/deploy.sh
-UNIT
-sudo tee /etc/systemd/system/status-deploy.timer >/dev/null <<'UNIT'
-[Timer]
-OnBootSec=2min
-OnUnitActiveSec=15min
-[Install]
-WantedBy=timers.target
-UNIT
-sudo systemctl daemon-reload && sudo systemctl enable --now status-deploy.timer
+cd infra
+cp terraform.tfvars.example terraform.tfvars   # project, billing account, VM name
+cp backend.hcl.example backend.hcl             # state bucket
+export GOOGLE_OAUTH_ACCESS_TOKEN=$(gcloud auth print-access-token)
+terraform init -backend-config=backend.hcl
+terraform plan
+terraform apply
 ```
 
-To deploy straight away: `sudo systemctl start status-deploy.service`. Logs: `journalctl -u status-deploy`.
+Bootstrap, once per project: create the state bucket (`gcloud storage buckets create gs://<project>-tfstate --location us-east1 --uniform-bucket-level-access --public-access-prevention`, then `gcloud storage buckets update --versioning`) and enable `cloudresourcemanager.googleapis.com`, which Terraform needs before it can enable the other APIs. On a new VM, join the tailnet once with `sudo tailscale up --hostname=<vm name>` and `sudo tailscale serve --bg --https=443 3001`; the deploy timer does the rest. Changing Secure Boot or the service account stops the VM briefly during the apply.
 
 ## Change what is monitored
 

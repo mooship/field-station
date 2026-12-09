@@ -37,3 +37,15 @@ updates:
         patterns: ["*"]
     commit-message:
       prefix: "chore(deps)"
+
+  - package-ecosystem: terraform
+    directory: /infra
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      providers:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore(deps)"

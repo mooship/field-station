@@ -18,3 +18,10 @@ CLAUDE.local.md
 node_modules/
 .playwright-mcp/
 AGENTS.local.md
+
+# Terraform
+infra/.terraform/
+infra/terraform.tfvars
+infra/backend.hcl
+*.tfstate
+*.tfstate.*

@@ -1,0 +1,5 @@
+# Copy to terraform.tfvars (git-ignored) and fill in.
+project_id         = "your-project-id"
+project_number     = "123456789012"
+billing_account_id = "AAAAAA-BBBBBB-CCCCCC"
+vm_name            = "an-animal"
