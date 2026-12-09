@@ -1,4 +1,4 @@
-# Status
+# Okapi
 
 My personal uptime dashboard: [Gatus](https://github.com/TwiN/gatus) in a container, watching the `/health` endpoint of each of my web projects. Private to my tailnet, so it has no login.
 
