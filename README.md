@@ -24,12 +24,27 @@ tailscale serve --bg --https=443 3001
 
 It runs on a Google Cloud `e2-micro` VM (Debian, `us-east1`, 30 GB standard disk) named `status`. The VM has no inbound firewall rules: SSH goes through Identity-Aware Proxy (`gcloud compute ssh status --tunnel-through-iap`) and the dashboard is served to the tailnet by `tailscale serve`. The repo is cloned on the VM and `docker compose up -d` runs from it.
 
-To deploy the latest `main`:
+A systemd timer on the VM runs `scripts/deploy.sh` every 15 minutes: it fast-forwards to `main` and recreates the container only when something changed, so a merged PR deploys itself. To set it up on a new VM (as the user that owns the clone):
 
 ```bash
-gcloud compute ssh status --zone us-east1-b --tunnel-through-iap \
-  --command 'cd ~/gatus && git pull --ff-only && docker compose up -d'
+sudo tee /etc/systemd/system/status-deploy.service >/dev/null <<UNIT
+[Service]
+Type=oneshot
+User=$USER
+SupplementaryGroups=docker
+ExecStart=$HOME/gatus/scripts/deploy.sh
+UNIT
+sudo tee /etc/systemd/system/status-deploy.timer >/dev/null <<'UNIT'
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=15min
+[Install]
+WantedBy=timers.target
+UNIT
+sudo systemctl daemon-reload && sudo systemctl enable --now status-deploy.timer
 ```
+
+To deploy straight away: `sudo systemctl start status-deploy.service`. Logs: `journalctl -u status-deploy`.
 
 ## Change what is monitored
 
