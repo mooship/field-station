@@ -26,6 +26,7 @@ A Gatus uptime dashboard in a container. It monitors the `/health` endpoint of t
 ```bash
 node scripts/build-theme.mjs --check   # must pass; run without --check after editing theme/
 docker compose config -q               # validate compose.yaml
+terraform -chdir=infra fmt -check && terraform -chdir=infra validate   # after editing infra/
 docker compose up -d && docker compose logs --tail 50 gatus   # run and look for config errors
 ```
 
@@ -44,7 +45,7 @@ A web project is monitored only if `GET /health` returns 200 with JSON `{"status
 
 ## Autonomy
 
-Work end to end without asking: change config or theme, run the checks, open the PR and merge it when every required check is green. Stop and ask only for the human-only steps: anything that publishes, changes who may publish, approves a deployment, touches credentials, or deletes `data/`. Because a merge deploys, merge only a green head; to roll back, revert the PR.
+Work end to end without asking: change config or theme, run the checks, open the PR and merge it when every required check is green. Stop and ask only for the human-only steps: anything that publishes, changes who may publish, approves a deployment, touches credentials, or deletes `data/`. `terraform apply` and `destroy` change the live VM, so the maintainer runs them: open the PR and give the `terraform plan` result (or say it could not be run). Because a merge deploys, merge only a green head; to roll back, revert the PR.
 
 ## Engineering principles
 
