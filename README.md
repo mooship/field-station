@@ -24,7 +24,7 @@ tailscale serve --bg --https=443 3001
 
 It runs on a Google Cloud `e2-micro` VM (Debian 13, `us-east1`, 30 GB standard disk, Secure Boot on) named `okapi`. The VM has no inbound firewall rules: SSH goes through Identity-Aware Proxy (`gcloud compute ssh okapi --tunnel-through-iap`) and the dashboard is served to the tailnet by `tailscale serve`.
 
-A systemd timer on the VM runs `scripts/deploy.sh` every 15 minutes as the `deploy` user: it fast-forwards the clone in `/opt/status/gatus` to `main` and recreates the container only when something changed, so a merged PR deploys itself. To deploy straight away: `sudo systemctl start okapi-deploy.service`. Logs: `journalctl -u okapi-deploy`.
+A systemd timer on the VM runs `scripts/deploy.sh` every 15 minutes as the `deploy` user: it fast-forwards the clone in `/opt/status/gatus` to `main` and recreates the containers only when `config/` or `compose.yaml` changed, so a merged PR deploys itself. To deploy straight away: `sudo systemctl start okapi-deploy.service`. Logs: `journalctl -u okapi-deploy`.
 
 ### Infrastructure as code
 
@@ -52,6 +52,24 @@ docker compose up -d --force-recreate gatus
 ```
 
 In the ntfy iOS app, tap **+** and subscribe to that topic on the default server. To test, run `curl -d "test" https://ntfy.sh/<topic>`. Anyone who learns the topic can read and send alerts: if it leaks, pick a new one.
+
+## Host metrics
+
+[Beszel](https://beszel.dev) shows the VM's own CPU, memory, swap and disk, so a failing box shows up before the sites do. The hub starts with the rest of the stack, on `127.0.0.1:8090`. The agent is off until the hub has issued a key. It reads the host only: no Docker socket, no open port. Once, on the VM:
+
+```bash
+sudo tailscale serve --bg --https=8443 8090   # the hub at https://<vm name>.<tailnet>:8443
+```
+
+Open it, create the admin account, and choose **Add system**. Set the host to `/beszel_socket/beszel.sock`, copy the key and token it shows, then in the clone's `.env`:
+
+```bash
+COMPOSE_PROFILES=agent
+BESZEL_KEY=<key>
+BESZEL_TOKEN=<token>
+```
+
+`docker compose up -d` (or the next deploy) starts the agent. The history is in `data/beszel/`, which is ignored by git. Alerts for the VM (for example memory or disk above 80%) are set in the hub; add ntfy there as `ntfy://ntfy.sh/<topic>`.
 
 ## Change what is monitored
 
