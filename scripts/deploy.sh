@@ -1,11 +1,10 @@
 #!/bin/sh
-# Run on the VM by a systemd timer (see README, Hosting): fast-forward to origin/main and
-# recreate the container only when something changed.
+# Run by the VM's systemd timer (README, Hosting): fast-forward to main, recreate on change.
 set -eu
 cd "$(dirname "$0")/.."
 old=$(git rev-parse HEAD)
 git pull --ff-only -q
-# Gatus reads config/ once, so recreate it only when that or the compose file changed.
+# Gatus reads config/ once, so recreate only when config or compose changed.
 if [ "$old" != "$(git rev-parse HEAD)" ] && ! git diff --quiet "$old" HEAD -- config compose.yaml; then
   docker compose up -d --quiet-pull --force-recreate
 else

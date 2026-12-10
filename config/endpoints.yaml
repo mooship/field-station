@@ -1,18 +1,14 @@
-# What is monitored. Hand-edited; the look lives in theme/ and is generated into ui.yaml.
-# Reference: https://github.com/TwiN/gatus#configuration
 storage:
   type: sqlite
   path: /data/data.db
 
-# Alerts: push notifications through ntfy.sh. The topic acts as the password, so it comes from
-# .env (see README, Alerts), never from git. Not set = no alerts sent.
+# The topic is the password: it comes from .env, never git (README, Alerts).
 alerting:
   ntfy:
     url: https://ntfy.sh
     topic: "${NTFY_TOPIC}"
     priority: 4
 
-# Defaults merged into every endpoint below.
 x-endpoint-defaults: &defaults
   interval: 1m
   conditions:
