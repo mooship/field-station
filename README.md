@@ -55,7 +55,7 @@ In the ntfy iOS app, tap **+** and subscribe to that topic on the default server
 
 ## Change what is monitored
 
-Edit `config/endpoints.yaml`, then `docker compose restart gatus`. Every endpoint checks for a 200, `status` equal to `ok` in the JSON body, and a response under two seconds. A web project only belongs here once it serves `GET /health`; the contract is in [CLAUDE.md](CLAUDE.md).
+Edit `config/endpoints.yaml`, then `docker compose restart gatus`. Every endpoint checks for a 200, `status` equal to `ok` in the JSON body, and a response under two seconds. A web project only belongs here once it serves `GET /health`; the contract is in [AGENTS.md](AGENTS.md).
 
 ## Change the look
 

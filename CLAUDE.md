@@ -2,7 +2,7 @@
 
 ## Project skills and agents
 
-The skills in `.claude/skills/` (`add-endpoint`, `add-health-endpoint`, `restyle`, `upgrade-gatus`, `land-pr`, `delete-first`, `triage-dependency-pr`) are the procedures behind `AGENTS.md`; load the one that matches the task before you start. The agents `implementer`, `fresh-eyes-reviewer`, `lean-reviewer` and `security-reviewer` in `.claude/agents/` run `sonnet`. Where a skill and `AGENTS.md` disagree, `AGENTS.md` wins.
+Load the skill in `.claude/skills/` that matches the task before you start; the skills are the procedures behind `AGENTS.md`, which wins where they differ. The agents in `.claude/agents/` run `sonnet`.
 
 ## Models
 

@@ -10,7 +10,7 @@ terraform {
 
   # Bucket comes from backend.hcl (git-ignored): terraform init -backend-config=backend.hcl
   backend "gcs" {
-    prefix = "status"
+    prefix = "status" # the name from before the rename to Okapi; changing it would orphan the state
   }
 }
 
