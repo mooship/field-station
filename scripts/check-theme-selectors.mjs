@@ -1,7 +1,6 @@
 #!/usr/bin/env node
-// Fails when theme.css names a class that the running Gatus no longer ships, so an upgrade that
-// renames Tailwind classes cannot silently break the look. Usage: check-theme-selectors.mjs [base-url]
-// It proves the class names exist, not that the markup is unchanged: still look at the page.
+// Fails when theme.css names a class the running Gatus no longer ships. Usage: [base-url]
+// Proves the classes exist, not that the markup is unchanged: still look at the page.
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const base = process.argv[2] ?? "http://127.0.0.1:3001";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-// Selector text only, with comments and [attribute="values"] removed so hostnames are not classes.
+// Selector text only; comments and [attribute="values"] removed so hostnames are not classes.
 const selectors = [...readFileSync(join(root, "theme", "theme.css"), "utf8")
   .replace(/\/\*[\s\S]*?\*\//g, "")
   .matchAll(/([^{}]+)\{/g)].map((m) => m[1].trim()).filter((s) => !s.startsWith("@"));

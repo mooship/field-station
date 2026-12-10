@@ -1,7 +1,6 @@
 #!/bin/bash
-# Runs as root on every boot (Terraform: metadata startup-script), so it must be idempotent.
-# It builds the box from a fresh Debian 13: Docker, Tailscale, a clone of this repo and
-# the systemd timer that deploys main. Joining the tailnet is the one manual step (README).
+# Runs as root on every boot, so it must be idempotent. Builds the VM from Debian 13: Docker,
+# Tailscale, a clone of this repo and the deploy timer. Joining the tailnet is manual (README).
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 
@@ -20,14 +19,13 @@ if ! command -v docker >/dev/null; then
   apt-get update -qq
   apt-get install -y -qq docker-ce docker-ce-cli containerd.io docker-compose-plugin git
 fi
-# 1 GB of RAM and no swap: a spike would make the OOM killer stop the monitor.
+# 1 GB of RAM: swap keeps the OOM killer off the monitor.
 if [ ! -f /swapfile ]; then
   fallocate -l 1G /swapfile && chmod 600 /swapfile && mkswap -q /swapfile
 fi
 grep -q '^/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' >>/etc/fstab
 swapon -a
 
-# Keep the container logs from filling the 30 GB disk.
 if [ ! -f /etc/docker/daemon.json ]; then
   echo '{"log-driver":"json-file","log-opts":{"max-size":"10m","max-file":"3"}}' >/etc/docker/daemon.json
   systemctl restart docker
@@ -44,7 +42,7 @@ fi
 id deploy >/dev/null 2>&1 || useradd --system --create-home --home-dir "$HOME_DIR" --shell /usr/sbin/nologin --groups docker deploy
 [ -d "$CLONE/.git" ] || runuser -u deploy -- git clone -q "$REPO" "$CLONE"
 
-# The deploy job runs `tailscale serve`, which a non-root user may do only as operator.
+# `tailscale serve` needs operator rights for a non-root user.
 tailscale set --operator=deploy 2>/dev/null || true
 if ! tailscale status >/dev/null 2>&1; then
   echo "Not on the tailnet yet: run 'sudo tailscale up --hostname=$NAME'." >&2

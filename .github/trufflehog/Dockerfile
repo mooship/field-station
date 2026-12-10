@@ -1,2 +1,2 @@
-# The secret scanner image, pinned by tag and digest. Dependabot's docker ecosystem bumps it.
+# Pinned by tag and digest; Dependabot bumps it.
 FROM ghcr.io/trufflesecurity/trufflehog:3.100.1@sha256:9c7a8325d43a4af2960d3f21d61a08981d8a1bf0542e007efa2e47097e386452

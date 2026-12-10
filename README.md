@@ -44,14 +44,19 @@ Bootstrap, once per project: create the state bucket (`gcloud storage buckets cr
 
 ## Alerts
 
-Failures and recoveries are pushed to the iPhone through [ntfy.sh](https://ntfy.sh). The topic name is the only secret, so use a long random one and keep it out of git:
+Failures and recoveries are pushed to your phone through [ntfy.sh](https://ntfy.sh). The topic name is the only secret, so use a long random one and keep it out of git:
 
 ```bash
 echo "NTFY_TOPIC=okapi-$(openssl rand -hex 16)" >> .env   # on the VM, in the clone
 docker compose up -d --force-recreate gatus
 ```
 
-In the ntfy iOS app, tap **+** and subscribe to that topic on the default server. To test, run `curl -d "test" https://ntfy.sh/<topic>`. Anyone who learns the topic can read and send alerts: if it leaks, pick a new one.
+Subscribe to that topic on the default server (`ntfy.sh`):
+
+- **iPhone:** in the ntfy iOS app, tap **+**, enter the topic and subscribe.
+- **Android:** install ntfy from [Google Play](https://play.google.com/store/apps/details?id=io.heinrich.ntfy) or [F-Droid](https://f-droid.org/packages/io.heinrich.ntfy/), tap **+**, enter the topic and subscribe. If alerts arrive late, turn off battery optimisation for ntfy. Google Play builds deliver through Firebase and need nothing more; the F-Droid build keeps its own connection, so leave its foreground notification on.
+
+To test, run `curl -d "test" https://ntfy.sh/<topic>`. Anyone who learns the topic can read and send alerts: if it leaks, pick a new one.
 
 ## Change what is monitored
 
