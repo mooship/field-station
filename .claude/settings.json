@@ -27,7 +27,6 @@
       "Bash(git push -f:*)",
       "Bash(gh auth:*)",
       "Bash(gh pr merge:*--admin*)",
-      "Bash(terraform apply:*)",
       "Bash(terraform destroy:*)",
       "Bash(scripts/deploy.sh:*)",
       "Bash(bash scripts/deploy.sh:*)",

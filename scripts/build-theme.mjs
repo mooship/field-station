@@ -39,6 +39,12 @@ const css = readFileSync(join(root, "theme", "theme.css"), "utf8")
   .trimEnd();
 if (css.includes("$")) throw new Error("theme.css must not contain '$': Gatus substitutes it.");
 
+// Every card needs a favicon rule and every rule a card: they are joined only by the display name.
+const names = [...readFileSync(join(root, "config", "endpoints.yaml"), "utf8").matchAll(/^ {2}- name: (.+)$/gm)].map((m) => m[1].trim());
+const ruled = [...css.matchAll(/span\[title="([^"]+)"\]/g)].map((m) => m[1]);
+const unmatched = [...names.filter((n) => !ruled.includes(n)), ...ruled.filter((n) => !names.includes(n))];
+if (unmatched.length) throw new Error(`endpoints.yaml and theme.css disagree on: ${unmatched.join(", ")}`);
+
 const brand = dataUri(join(root, "theme", "brand.svg"), "svg");
 const indent = (text) => text.split("\n").map((l) => (l ? `    ${l}` : l)).join("\n");
 

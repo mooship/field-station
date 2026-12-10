@@ -28,6 +28,24 @@ jobs:
       - name: Compose file is valid
         run: docker compose config -q
 
+      - name: Pull request title is a Conventional Commit
+        if: github.event_name == 'pull_request'
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          echo "$TITLE" | grep -E -q '^(feat|fix|chore|docs|refactor|test|ci|build|perf|style|revert)(\([a-z0-9-]+\))?!?: .+' \
+            || { echo "Title must look like 'feat: ...' or 'fix(infra): ...': $TITLE"; exit 1; }
+
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_wrapper: false
+
+      - name: Terraform is formatted and valid
+        run: |
+          terraform -chdir=infra fmt -check -recursive
+          terraform -chdir=infra init -backend=false -input=false
+          terraform -chdir=infra validate
+
       - name: Gatus starts and loads the config
         run: |
           docker compose up -d gatus
@@ -42,6 +60,9 @@ jobs:
           echo "$count endpoints loaded"
           [ "$count" -ge 1 ]
           if docker compose logs gatus | grep -i -E "panic|fatal|invalid|cannot unmarshal"; then exit 1; fi
+
+      - name: Theme only uses classes this Gatus ships
+        run: node scripts/check-theme-selectors.mjs
 
       - name: Logs on failure
         if: failure()
