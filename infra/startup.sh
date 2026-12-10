@@ -50,12 +50,6 @@ if ! tailscale status >/dev/null 2>&1; then
   echo "Not on the tailnet yet: run 'sudo tailscale up --hostname=$NAME'." >&2
 fi
 
-# The units were called status-deploy before the rename; remove them so only one deployer runs.
-if [ -f /etc/systemd/system/status-deploy.timer ]; then
-  systemctl disable --now status-deploy.timer status-deploy.service 2>/dev/null || true
-  rm -f /etc/systemd/system/status-deploy.timer /etc/systemd/system/status-deploy.service
-fi
-
 cat >/etc/systemd/system/okapi-deploy.service <<UNIT
 [Service]
 Type=oneshot
