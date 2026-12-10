@@ -41,3 +41,8 @@ endpoints:
     group: MapCairn
     url: https://docs.mapcairn.com/health
     <<: *defaults
+
+  - name: MapCairn Storybook
+    group: MapCairn
+    url: https://storybook.mapcairn.com/health
+    <<: *defaults
