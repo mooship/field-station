@@ -20,7 +20,18 @@
       "Bash(gh pr create:*)",
       "Bash(terraform fmt:*)",
       "Bash(terraform validate:*)",
-      "Bash(terraform plan:*)"
+      "Bash(terraform plan:*)",
+      "Bash(npm view *)",
+      "Bash(npm ls *)",
+      "Bash(brew list *)",
+      "Bash(brew info *)",
+      "Bash(tailscale status)",
+      "Bash(tailscale serve status)",
+      "Bash(terraform show *)",
+      "Bash(gcloud compute instances describe *)",
+      "Bash(gcloud compute instances list *)",
+      "Bash(gcloud compute firewall-rules list *)",
+      "Bash(docker buildx imagetools inspect *)"
     ],
     "deny": [
       "Bash(git push --force:*)",
