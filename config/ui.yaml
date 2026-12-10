@@ -118,7 +118,7 @@ ui:
     :root:root .bg-green-500 { background-color: hsl(var(--ok)); }
     :root:root .bg-green-400 { background-color: hsl(var(--ok-soft)); }
     :root:root .bg-red-500, :root:root .bg-red-400 { background-color: hsl(var(--down)); }
-    :root:root .bg-yellow-500, :root:root .bg-yellow-400, :root:root .bg-amber-500, :root:root .bg-orange-500 { background-color: hsl(var(--warn)); }
+    :root:root .bg-yellow-500, :root:root .bg-yellow-400 { background-color: hsl(var(--warn)); }
     :root:root .text-green-500, :root:root .text-green-600 { color: hsl(var(--ok)); }
     :root:root .text-red-500, :root:root .text-red-600 { color: hsl(var(--down)); }
     :root:root .bg-gray-200, :root:root .bg-gray-300 { background-color: hsl(var(--muted)); }

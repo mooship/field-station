@@ -5,7 +5,7 @@ description: Ship a change here: branch, commit, PR, wait for CI, squash-merge w
 
 # Land a change
 
-1. Checks: `node scripts/build-theme.mjs --check` and `docker compose config -q`. If `infra/` changed, also `terraform -chdir=infra fmt -check` and `validate`, and try `plan` (say so if there are no credentials). Never run `apply`.
+1. Checks: `node scripts/build-theme.mjs --check` and `docker compose config -q`. If `infra/` changed, also `terraform -chdir=infra fmt -check` and `validate`, and try `plan` (say so if there are no credentials). Run `apply` only when the maintainer's request asks for it.
 2. Secret check on the diff: `git diff --cached` must hold no token, key, webhook URL or private hostname.
 3. Branch (`feat/…`, `fix/…`, `chore/…`), commit with a Conventional Commit message and the co-author trailer.
 4. Push, then `gh pr create`. The body states what changed and how it was checked. No "Generated with" line, no personal details.
