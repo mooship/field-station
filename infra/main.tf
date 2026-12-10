@@ -57,6 +57,10 @@ resource "google_compute_instance" "vm" {
   # Secure Boot and the service account only change while the VM is stopped.
   allow_stopping_for_update = true
 
+  # The check history in data/ lives on the boot disk, which is deleted with the VM.
+  # To tear down on purpose, set this to false and apply first.
+  deletion_protection = true
+
   boot_disk {
     auto_delete = true
 
