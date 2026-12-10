@@ -28,7 +28,7 @@ A systemd timer on the VM runs `scripts/deploy.sh` every 15 minutes as the `depl
 
 ### Infrastructure as code
 
-[`infra/`](infra) is Terraform for everything in Google Cloud: the VM, its service account (log and metric writer only), the IAP firewall rule, the enabled APIs (including Recommender) and the spend alert. `infra/startup.sh` runs on every boot and builds the box: Docker, Tailscale, the clone and the deploy timer. State is in a versioned Cloud Storage bucket.
+[`infra/`](infra) is Terraform for everything in Google Cloud: the VM, its service account (log and metric writer only), the IAP firewall rule, the enabled APIs and the spend alert. `infra/startup.sh` runs on every boot and builds the box: Docker, Tailscale, the clone and the deploy timer. State is in a versioned Cloud Storage bucket.
 
 ```bash
 cd infra
