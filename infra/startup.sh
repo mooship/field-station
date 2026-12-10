@@ -5,7 +5,7 @@
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 
-REPO=https://github.com/mooship/gatus.git
+REPO=https://github.com/mooship/okapi.git
 HOME_DIR=/opt/status # the name from before the rename to Okapi; moving it would mean re-cloning
 CLONE=$HOME_DIR/gatus
 NAME=$(curl -fsS -H 'Metadata-Flavor: Google' \
