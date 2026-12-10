@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-// Builds config/ui.yaml from theme/. No dependencies. Run `node scripts/build-theme.mjs`,
-// or with --check to fail when the committed file is out of date.
+// Builds config/ui.yaml from theme/. With --check, fails if the committed file is out of date.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -39,7 +38,7 @@ const css = readFileSync(join(root, "theme", "theme.css"), "utf8")
   .trimEnd();
 if (css.includes("$")) throw new Error("theme.css must not contain '$': Gatus substitutes it.");
 
-// Every card needs a favicon rule and every rule a card: they are joined only by the display name.
+// Cards and favicon rules are joined only by display name, so they must match.
 const names = [...readFileSync(join(root, "config", "endpoints.yaml"), "utf8").matchAll(/^ {2}- name: (.+)$/gm)].map((m) => m[1].trim());
 const ruled = [...css.matchAll(/span\[title="([^"]+)"\]/g)].map((m) => m[1]);
 const unmatched = [...names.filter((n) => !ruled.includes(n)), ...ruled.filter((n) => !names.includes(n))];
@@ -54,9 +53,9 @@ ui:
   header: Okapi
   description: Uptime for my sites.
   dashboard-heading: Uptime
-  # A blank subheading makes Gatus print its own text; the theme hides it and shows the status.
+  # Blank makes Gatus print its own text; the theme hides it.
   dashboard-subheading: " "
-  # No favicon here: Gatus drops data: URIs from <link> tags, so the logo is the only mark.
+  # No favicon: Gatus drops data: URIs from <link> tags.
   logo: "${brand}"
   custom-css: |
 ${indent(css)}

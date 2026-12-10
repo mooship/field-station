@@ -1,25 +1,20 @@
-# Runtime state: the SQLite history lives here, never commit it.
 data/
 
-# Secrets and local overrides
 .env
 .env.*
 !.env.example
 *.pem
 *.key
 
-# Claude Code local files
 .claude/settings.local.json
 .claude/worktrees/
 CLAUDE.local.md
 
-# Tooling noise
 .DS_Store
 node_modules/
 .playwright-mcp/
 AGENTS.local.md
 
-# Terraform
 infra/.terraform/
 infra/terraform.tfvars
 infra/backend.hcl

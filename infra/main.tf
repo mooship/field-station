@@ -2,10 +2,10 @@ locals {
   services = [
     "compute.googleapis.com",
     "iam.googleapis.com",
-    "cloudresourcemanager.googleapis.com", # project IAM bindings
+    "cloudresourcemanager.googleapis.com",
     "iap.googleapis.com",
     "billingbudgets.googleapis.com",
-    "recommender.googleapis.com", # cost, idle-resource and security recommendations
+    "recommender.googleapis.com",
   ]
 }
 
@@ -16,8 +16,7 @@ resource "google_project_service" "enabled" {
   disable_on_destroy = false
 }
 
-# The VM only writes logs and metrics, so it gets those two roles instead of the
-# default compute account's Editor role.
+# Logs and metrics roles only, not the default compute account's Editor.
 resource "google_service_account" "vm" {
   account_id   = "${var.vm_name}-vm"
   display_name = "${var.vm_name} VM"
@@ -54,11 +53,9 @@ resource "google_compute_instance" "vm" {
   machine_type = "e2-micro" # the always-free size, in us-east1
   zone         = var.zone
 
-  # Secure Boot and the service account only change while the VM is stopped.
   allow_stopping_for_update = true
 
-  # The check history in data/ lives on the boot disk, which is deleted with the VM.
-  # To tear down on purpose, set this to false and apply first.
+  # data/ lives on the boot disk. To tear down on purpose, set false and apply first.
   deletion_protection = true
 
   boot_disk {
@@ -74,8 +71,7 @@ resource "google_compute_instance" "vm" {
   network_interface {
     network = "default"
 
-    # An external IPv4 is needed to reach GitHub and the image registry (no NAT).
-    # Nothing listens on it: the firewall allows only IAP, and Tailscale serves the dashboard.
+    # Needed to reach GitHub and the registry (no NAT). Nothing listens on it.
     access_config {}
   }
 
@@ -90,22 +86,21 @@ resource "google_compute_instance" "vm" {
     scopes = ["cloud-platform"]
   }
 
-  # Not metadata_startup_script: that argument is not read back on import, so it
-  # would force the adopted VM to be replaced.
+  # Not metadata_startup_script: it is not read back on import and would force a replacement.
   metadata = {
     startup-script     = file("${path.module}/startup.sh")
     tailscale-hostname = var.vm_name
   }
 
   lifecycle {
-    # The disk and image were made before this config; do not rebuild for drift in them.
+    # The disk predates this config; do not rebuild for drift.
     ignore_changes = [boot_disk[0].initialize_params]
   }
 
   depends_on = [google_project_service.enabled, google_project_iam_member.vm]
 }
 
-# Alert at 50% and 100% of the budget. Spend should be zero.
+# Spend should be zero.
 resource "google_billing_budget" "any_spend" {
   billing_account = var.billing_account_id
   display_name    = "Okapi: any spend"

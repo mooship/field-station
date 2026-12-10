@@ -49,7 +49,7 @@ jobs:
       - name: Gatus starts and loads the config
         run: |
           docker compose up -d
-          # Gatus answers before its first checks run, so wait for endpoints to appear.
+          # Gatus answers before its first checks run: wait for endpoints.
           count=0
           for i in $(seq 1 40); do
             count=$(curl -fsS http://127.0.0.1:3001/api/v1/endpoints/statuses 2>/dev/null \

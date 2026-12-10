@@ -1,7 +1,5 @@
-/* Okapi theme for Gatus: neutral surfaces, one ink, colour only for status. Edit this file, then run `node scripts/build-theme.mjs`.
-   Gatus exposes shadcn-style HSL variables, so colour changes go through them.
-   `{{icon:NAME}}` becomes a data URI of theme/icons/NAME.(svg|png). Never use a dollar sign here:
-   Gatus substitutes environment variables in its config. */
+/* Neutral surfaces, one ink, colour only for status. Edit, then run `node scripts/build-theme.mjs`.
+   `{{icon:NAME}}` becomes a data URI of theme/icons/NAME.(svg|png). No dollar sign: Gatus substitutes it. */
 
 :root:root {
   --background: 240 5% 96%;
@@ -58,8 +56,7 @@
   --warn: 38 92% 56%;
 }
 
-/* Type: Instrument Sans for reading, JetBrains Mono for measurements (both OFL, bundled in theme/fonts/
-   and inlined, so the page makes no request to a font host). */
+/* Fonts are inlined from theme/fonts/, so the page makes no request to a font host. */
 @font-face { font-family: "Instrument Sans Variable"; font-weight: 400 700; font-display: swap; src: url("{{font:instrument-sans}}") format("woff2"); }
 @font-face { font-family: "JetBrains Mono Variable"; font-weight: 100 800; font-display: swap; src: url("{{font:jetbrains-mono}}") format("woff2"); }
 
@@ -68,20 +65,17 @@ h1, h2, header span, .endpoint h3 { letter-spacing: -0.02em; }
 h1 { font-weight: 650; }
 .endpoint h3 { font-weight: 600; }
 
-/* Hostnames, timings and timestamps read as instrument output. */
 .endpoint .text-muted-foreground, .endpoint p, .endpoint [title] { font-family: var(--mono); font-size: 0.8125rem; letter-spacing: 0; }
 :root:root .endpoint h3, :root:root .endpoint h3 span { font-family: var(--sans); font-size: 0.975rem; }
 /* The group name repeats what the page already says; keep only the hostname. */
 .endpoint .text-muted-foreground > span:nth-child(-n+2) { display: none; }
 
-/* Header: same surface as the cards, a hairline below. */
 :root:root header { background: hsl(var(--card)); border-bottom: 1px solid hsl(var(--border)); }
 :root:root header img { height: 2.25rem; width: auto; }
 
 /* The footer link takes the text colour; Gatus's own green is faint in dark mode. */
 :root:root footer a { color: hsl(var(--foreground)); text-decoration: underline; text-underline-offset: 2px; }
 
-/* Cards: flat, hairline edge, no lift. */
 :root:root .endpoint {
   border-radius: calc(var(--radius) + 2px);
   box-shadow: none;
@@ -89,7 +83,6 @@ h1 { font-weight: 650; }
 }
 :root:root .endpoint:hover { box-shadow: none; transform: none; border-color: hsl(var(--foreground) / 0.3); }
 
-/* Status pill: quieter, tinted rather than solid. */
 :root:root .endpoint .rounded-full.border {
   background-color: hsl(var(--ok) / 0.12);
   color: hsl(var(--ok));
@@ -98,12 +91,10 @@ h1 { font-weight: 650; }
 :root:root .endpoint .rounded-full.border.bg-destructive { background-color: hsl(var(--down) / 0.12); color: hsl(var(--down)); }
 :root:root .endpoint .rounded-full.border.bg-yellow-500 { background-color: hsl(var(--warn) / 0.14); color: hsl(var(--warn)); }
 
-/* History bars: thinner gaps, square-ish, taller. */
 .endpoint .flex.gap-0\.5 { gap: 2px; }
 .endpoint .flex.gap-0\.5 > div { border-radius: 2px; height: 2rem; }
 
-/* :root:root outranks Gatus's own stylesheet, which loads after this one.
-   Status colours: emerald, red and amber, tuned for contrast in both modes. */
+/* :root:root outranks Gatus's own stylesheet, which loads after this one. */
 :root:root .bg-green-500 { background-color: hsl(var(--ok)); }
 :root:root .bg-green-400 { background-color: hsl(var(--ok-soft)); }
 :root:root .bg-red-500, :root:root .bg-red-400 { background-color: hsl(var(--down)); }
@@ -131,21 +122,17 @@ h1 { font-weight: 650; }
   * { transition: none !important; }
 }
 
-/* Filter and sort dropdowns share one width and one label width, so the two rows line up. */
 :root:root main div.relative:has(> button.justify-between) { flex: 1 1 0%; width: auto; }
 :root:root main label.whitespace-nowrap:has(+ div.relative > button.justify-between) { min-width: 4.5rem; }
 @media (min-width: 640px) {
   :root:root main div.relative:has(> button.justify-between) { flex: none; width: 10rem; }
 }
 
-/* Overall state, drawn from the cards themselves: shown once cards exist, red if any is unhealthy.
-   Gatus always prints a subheading and falls back to its own text when ours is empty, so the
-   paragraph's own text is hidden and only the status is shown. */
+/* Overall state from the cards. Gatus falls back to its own subheading text, so that is hidden. */
 :root:root main h1 + p { --status: "All clear"; --status-color: hsl(var(--ok)); font-size: 0; line-height: 0; }
 :root:root main:has(.endpoint .rounded-full.border.bg-destructive) h1 + p { --status: "Something is down"; --status-color: hsl(var(--down)); }
 :root:root main h1 + p::after { content: var(--status); color: var(--status-color); font-size: 1rem; line-height: 1.5rem; font-weight: 600; white-space: nowrap; }
 :root:root main:not(:has(.endpoint)) h1 + p::after { content: none; }
 
-/* Gatus parks its (hidden) tooltip off-screen at a fixed position, which widens the page and lets it
-   scroll sideways on phones. Containing it in #global and clipping sideways overflow removes that. */
+/* Gatus parks its hidden tooltip off-screen, which makes phones scroll sideways. */
 :root:root #global { position: relative; overflow-x: clip; }

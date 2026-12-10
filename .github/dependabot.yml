@@ -1,4 +1,3 @@
-# Weekly, grouped into one pull request per ecosystem.
 version: 2
 updates:
   - package-ecosystem: docker-compose
