@@ -1,12 +1,12 @@
 #!/bin/bash
-# Runs as root on every boot (Terraform: metadata_startup_script), so it must be idempotent.
+# Runs as root on every boot (Terraform: metadata startup-script), so it must be idempotent.
 # It builds the box from a fresh Debian 13: Docker, Tailscale, a clone of this repo and
 # the systemd timer that deploys main. Joining the tailnet is the one manual step (README).
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 
 REPO=https://github.com/mooship/gatus.git
-HOME_DIR=/opt/status
+HOME_DIR=/opt/status # the name from before the rename to Okapi; moving it would mean re-cloning
 CLONE=$HOME_DIR/gatus
 NAME=$(curl -fsS -H 'Metadata-Flavor: Google' \
   http://metadata.google.internal/computeMetadata/v1/instance/attributes/tailscale-hostname)
@@ -20,6 +20,13 @@ if ! command -v docker >/dev/null; then
   apt-get update -qq
   apt-get install -y -qq docker-ce docker-ce-cli containerd.io docker-compose-plugin git
 fi
+# 1 GB of RAM and no swap: a spike would make the OOM killer stop the monitor.
+if [ ! -f /swapfile ]; then
+  fallocate -l 1G /swapfile && chmod 600 /swapfile && mkswap -q /swapfile
+fi
+grep -q '^/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' >>/etc/fstab
+swapon -a
+
 # Keep the container logs from filling the 30 GB disk.
 if [ ! -f /etc/docker/daemon.json ]; then
   echo '{"log-driver":"json-file","log-opts":{"max-size":"10m","max-file":"3"}}' >/etc/docker/daemon.json

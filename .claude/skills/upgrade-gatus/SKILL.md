@@ -10,4 +10,4 @@ description: Upgrade the pinned Gatus image to a newer release. Use when a new G
 3. Read the release notes between the two versions for breaking config or UI changes (the theme depends on Gatus's HSL variables and the `endpoint` card markup).
 4. `docker pull ghcr.io/twin/gatus:<tag>`, read the digest with `docker image inspect --format '{{index .RepoDigests 0}}'`, and update `image:` in `compose.yaml` to `<tag>@sha256:<digest>`.
 5. `docker compose up -d --force-recreate gatus`, check the logs, and open the dashboard in light and dark mode: the theme, favicons on the cards and the header logo must all still work.
-6. Branch, commit (`chore(deps): gatus <tag>`), PR, merge when green.
+6. Land it with the `land-pr` skill (commit `chore(deps): gatus <tag>`).

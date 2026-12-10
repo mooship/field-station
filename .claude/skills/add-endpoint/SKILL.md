@@ -12,4 +12,4 @@ description: Add, change or remove a monitored site in config/endpoints.yaml, wi
 5. In `theme/theme.css` add `.endpoint:has(h3 span[title="<name>"]) { --fav: url("{{icon:<slug>}}"); }` beside the others.
 6. `node scripts/build-theme.mjs`, then `docker compose up -d --force-recreate gatus`, check `docker compose logs gatus` for errors and look at the dashboard.
 7. Remove an endpoint by deleting its entry, its icon and its theme line. History for a removed endpoint stays in `data/` and is harmless.
-8. Branch, commit (`feat: monitor <name>`), PR, merge when green.
+8. Land it with the `land-pr` skill (commit `feat: monitor <name>`).
