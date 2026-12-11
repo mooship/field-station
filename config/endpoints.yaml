@@ -30,15 +30,15 @@ endpoints:
 
   - name: MapCairn
     group: MapCairn
-    url: https://mapcairn.com/health
+    url: https://mapcairn.org/health
     <<: *defaults
 
   - name: MapCairn docs
     group: MapCairn
-    url: https://docs.mapcairn.com/health
+    url: https://docs.mapcairn.org/health
     <<: *defaults
 
   - name: MapCairn Storybook
     group: MapCairn
-    url: https://storybook.mapcairn.com/health
+    url: https://storybook.mapcairn.org/health
     <<: *defaults
